@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Portal de Apoio · Bullying</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background-color: #f4f7fc;
+      color: #1e2b3c;
+      line-height: 1.6;
+      padding: 1rem;
+      min-height: 100vh;
+    }
+
+    body.escuro {
+      background-color: #121a24;
+      color: #e3eaf0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      padding: 1.5rem 2rem 2.5rem;
+      box-shadow: 0 20px 40px rgba(0, 20, 30, 0.1);
+    }
+
+    body.escuro .container {
+      background: #1e2a36;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    /* cabeçalho + navegação */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 0.8rem;
+    }
+
+    body.escuro header {
+      border-bottom-color: #3e4f5e;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-area i {
+      font-size: 2.2rem;
+      color: #2b6c9e;
+    }
+
+    body.escuro .logo-area i {
+      color: #7ab7e6;
+    }
+
+    .logo-area h1 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.2rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1e3b4f;
+      padding: 0.4rem 0.2rem;
+      border-bottom: 3px solid transparent;
+      transition: 0.15s;
+    }
+
+    body.escuro nav a {
+      color: #c9dceb;
+    }
+
+    nav a:hover {
+      border-bottom-color: #2b6c9e;
+      color: #0a2647;
+    }
+
+    body.escuro nav a:hover {
+      border-bottom-color: #7ab7e6;
+      color: #eaf2fa;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      margin-left: 8px;
+    }
+
+    .nav-actions button {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #1e2b3c;
+      padding: 0.2rem 0.5rem;
+      border-radius: 30px;
+      background: rgba(200, 215, 230, 0.4);
+    }
+
+    body.escuro .nav-actions button {
+      color: #d6e5f2;
+      background: #2f4050;
+    }
+
+    .nav-actions button:hover {
+      background: #b0c8dd;
+    }
+
+    body.escuro .nav-actions button:hover {
+      background: #405a6e;
+    }
+
+    /* seções */
+    .secao {
+      display: none;
+      animation: fadeSuave 0.3s ease;
+    }
+
+    .secao.ativa {
+      display: block;
+    }
+
+    @keyframes fadeSuave {
+      0% { opacity: 0.2; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 1.8rem;
+      border-radius: 2rem;
+      box-shadow: 0 8px 20px rgba(0, 20, 30, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      margin-bottom: 2rem;
+    }
+
+    body.escuro .card {
+      background: #25323f;
+      border-color: #3e4f5e;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h2 i {
+      color: #2b6c9e;
+    }
+
+    body.escuro h2 i {
+      color: #7ab7e6;
+    }
+
+    .destaque {
+      background: linear-gradient(145deg, #d9e6f2, #eef5fa);
+      border-radius: 2rem;
+      padding: 1.8rem;
+      margin: 1.5rem 0;
+      border-left: 8px solid #2b6c9e;
+    }
+
+    body.escuro .destaque {
+      background: #1f3140;
+      border-left-color: #7ab7e6;
+    }
+
+    .banner {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 1.5rem;
+      margin: 0.8rem 0 1.5rem;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    }
+
+    /* formulário escuta */
+    .form-escuta textarea {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 1.5rem;
+      border: 1px solid #bcccdb;
+      font-size: 1rem;
+      resize: vertical;
+      background: #f8fafc;
+    }
+
+    body.escuro .form-escuta textarea {
+      background: #1b2836;
+      border-color: #3a5062;
+      color: #e3eaf0;
+    }
+
+    .btn {
+      background: #2b6c9e;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 8px rgba(0, 40, 80, 0.2);
+    }
+
+    .btn:hover {
+      background: #1f5580;
+      transform: scale(1.02);
+    }
+
+    body.escuro .btn {
+      background: #3b79a8;
+    }
+
+    body.escuro .btn:hover {
+      background: #2b6190;
+    }
+
+    .mensagem-automatica {
+      background: #d9e8f5;
+      padding: 1rem 1.5rem;
+      border-radius: 2rem;
+      margin: 1.2rem 0;
+      font-weight: 500;
+      border-left: 8px solid #1f6d9e;
+    }
+
+    body.escuro .mensagem-automatica {
+      background: #1a3142;
+      border-left-color: #6ba6d6;
+    }
+
+    .frases-motivacionais {
+      background: #e4eef9;
+      padding: 1rem 1.5rem;
+      border-radius: 2rem;
+      font-style: italic;
+      margin: 1rem 0;
+    }
+
+    body.escuro .frases-motivacionais {
+      background: #1c2d3d;
+    }
+
+    .grid-ref {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1.2rem;
+      margin: 1.5rem 0;
+    }
+
+    .ref-item {
+      background: #e3edf5;
+      padding: 0.8rem 1.2rem;
+      border-radius: 2rem;
+      border: 1px solid #b6ccdd;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    body.escuro .ref-item {
+      background: #253544;
+      border-color: #3e5a6d;
+    }
+
+    .ref-item i {
+      color: #1f6d9e;
+      width: 1.6rem;
+    }
+
+    /* quiz */
+    .pergunta {
+      background: #eaf1f8;
+      padding: 1.5rem;
+      border-radius: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    body.escuro .pergunta {
+      background: #1f3141;
+    }
+
+    .opcoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.8rem;
+      margin-top: 8px;
+    }
+
+    .opcoes label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      background: rgba(200, 215, 230, 0.3);
+      padding: 0.3rem 1rem 0.3rem 0.8rem;
+      border-radius: 40px;
+    }
+
+    body.escuro .opcoes label {
+      background: #2a3d4e;
+    }
+
+    .resultado-quiz {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 1.2rem;
+    }
+
+    /* botão topo */
+    #btnTopo {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #1f5580;
+      color: white;
+      border: none;
+      border-radius: 60px;
+      padding: 0.6rem 1.4rem;
+      font-size: 1.3rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      z-index: 99;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.2s;
+    }
+
+    #btnTopo.visivel {
+      opacity: 1;
+    }
+
+    body.escuro #btnTopo {
+      background: #3b79a8;
+    }
+
+    /* carrossel */
+    .carrossel {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding: 0.8rem 0.2rem 1.5rem;
+      scroll-snap-type: x mandatory;
+    }
+
+    .carrossel img {
+      flex: 0 0 220px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 2rem;
+      scroll-snap-align: start;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .carrossel img:hover {
+      transform: scale(1.02);
+    }
+
+    /* responsivo */
+    @media (max-width: 680px) {
+      .container { padding: 1rem; }
+      .logo-area h1 { font-size: 1.3rem; }
+      nav { gap: 0.4rem 0.8rem; }
+      .nav-actions button { font-size: 1rem; }
+    }
+
+    .flex-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .texto-grande {
+      font-size: 1.2rem;
+    }
+
+    .alto-contraste {
+      filter: contrast(1.8) brightness(1.1);
+    }
+  </style>
+</head>
+<body>
+<div class="container" id="appContainer">
+  <header>
+    <div class="logo-area">
+      <i class="fas fa-hands-helping"></i>
+      <h1>➕ Apoio Estudante</h1>
+    </div>
+    <nav>
+      <a href="#" data-secao="inicio" class="nav-link ativo"><i class="fas fa-home"></i> Início</a>
+      <a href="#" data-secao="escuta" class="nav-link"><i class="fas fa-comment-dots"></i> Escuta</a>
+      <a href="#" data-secao="quiz" class="nav-link"><i class="fas fa-question-circle"></i> Quiz</a>
+      <a href="#" data-secao="referencias" class="nav-link"><i class="fas fa-book"></i> Referências</a>
+      <span class="nav-actions">
+        <button id="toggleEscuro" aria-label="Modo escuro"><i class="fas fa-moon"></i></button>
+        <button id="aumentarFonte" aria-label="Aumentar fonte"><i class="fas fa-text-height"></i></button>
+        <button id="altoContraste" aria-label="Alto contraste"><i class="fas fa-circle"></i></button>
+      </span>
+    </nav>
+  </header>
+
+  <!-- PÁGINA INICIAL -->
+  <section id="inicio" class="secao ativa">
+    <div class="card">
+      <h2><i class="fas fa-heart"></i> Bem-vindo ao Portal de Apoio</h2>
+      <div class="destaque">
+        <i class="fas fa-quote-left" style="font-size: 1.8rem; opacity: 0.6;"></i>
+        <p style="font-size: 1.2rem; font-weight: 400;">“Aqui você encontra informações, orientações e apoio sobre bullying e outras situações vivenciadas no ambiente escolar. Você não está sozinho.”</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=800&h=200&fit=crop&crop=center" alt="estudantes unidos" class="banner">
+      <p><i class="fas fa-arrow-right" style="color: #1f6d9e;"></i> Este portal foi criado para incentivar o respeito, a empatia e o acolhimento. Fale sobre bullying, procure ajuda e fortaleça sua saúde emocional.</p>
+    </div>
+    <div class="card">
+      <h3><i class="fas fa-images"></i> Bullying em foco</h3>
+      <div class="carrossel">
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c7f1?w=400&h=200&fit=crop" alt="amigos">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=200&fit=crop" alt="estudantes">
+        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400&h=200&fit=crop" alt="apoio">
+        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=400&h=200&fit=crop" alt="conversa">
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTAL DE ESCUTA -->
+  <section id="escuta" class="secao">
+    <div class="card">
+      <h2><i class="fas fa-ear-listen"></i> Portal de Escuta</h2>
+      <p>Escreva aqui o que você está sentindo (simulação). Sua mensagem não será armazenada.</p>
+      <div class="form-escuta">
+        <textarea id="desabafo" rows="4" placeholder="Escreva seu desabafo..."></textarea>
+        <div style="margin: 1rem 0;">
+          <button class="btn" id="enviarDesabafo"><i class="fas fa-paper-plane"></i> Enviar (simulado)</button>
+        </div>
+        <div id="mensagemAcolhimento" class="mensagem-automatica">
+          <i class="fas fa-hand-holding-heart"></i> Aguardando sua mensagem...
+        </div>
+        <div id="fraseMotivacional" class="frases-motivacionais">
+          <i class="fas fa-quote-right"></i> “Você é forte e merece respeito.”
+        </div>
+        <div style="background: #e2edf6; padding: 1rem; border-radius: 1.5rem; margin-top: 1rem;">
+          <i class="fas fa-people-arrows"></i> <strong>Orientação:</strong> Converse com um professor, pedagogo, direção, familiares ou outro adulto de confiança. Você não precisa passar por isso sozinho.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ INTERATIVO -->
+  <section id="quiz" class="secao">
+    <div class="card">
+      <h2><i class="fas fa-brain"></i> Quiz: Bullying & Respeito</h2>
+      <div id="quizContainer">
+        <!-- perguntas injetadas via JS -->
+      </div>
+      <button class="btn" id="corrigirQuiz"><i class="fas fa-check-circle"></i> Ver resultado</button>
+      <div id="resultadoQuiz" class="resultado-quiz"></div>
+    </div>
+  </section>
+
+  <!-- REFERÊNCIAS -->
+  <section id="referencias" class="secao">
+    <div class="card">
+      <h2><i class="fas fa-book-open"></i> Referências confiáveis</h2>
+      <p>Fontes utilizadas para construção do conteúdo:</p>
+      <div class="grid-ref">
+        <div class="ref-item"><i class="fas fa-university"></i> Ministério da Educação</div>
+        <div class="ref-item"><i class="fas fa-heartbeat"></i> OPAS/OMS</div>
+        <div class="ref-item"><i class="fas fa-shield-alt"></i> Cartilha Bullying – UNICEF</div>
+        <div class="ref-item"><i class="fas fa-graduation-cap"></i> Instituto Ayrton Senna</div>
+        <div class="ref-item"><i class="fas fa-phone-alt"></i> Disque 100</div>
+        <div class="ref-item"><i class="fas fa-user-md"></i> CVV – 188</div>
+      </div>
+      <p><i class="fas fa-external-link-alt"></i> Links externos: <a href="#" style="color:#1f6d9e;">saude.gov.br</a> · <a href="#" style="color:#1f6d
