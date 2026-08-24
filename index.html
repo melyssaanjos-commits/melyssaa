@@ -3,35 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌿 Portal da Alma · Saúde Emocional</title>
+  <title>✨ Portal da Alma · Energia & Vida</title>
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #0d0f12;
-      --surface: #161920;
-      --surface-border: rgba(255, 255, 255, 0.08);
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --primary: #10b981;
-      --primary-glow: rgba(16, 185, 129, 0.25);
-      --accent: #8b5cf6;
-      --accent-glow: rgba(139, 92, 246, 0.25);
-      --card-radius: 28px;
+      --bg: #fffaed;
+      --surface: #ffffff;
+      --surface-border: #ffe8b2;
+      --text-main: #2d1800;
+      --text-muted: #7a5c36;
+      
+      --yellow-main: #ffcc00;
+      --yellow-glow: rgba(255, 204, 0, 0.4);
+      --orange-vibrant: #ff5e00;
+      --orange-glow: rgba(255, 94, 0, 0.3);
+      --pink-accent: #ff0077;
+      
+      --card-radius: 32px;
     }
 
-    .light-mode {
-      --bg: #f4f5f7;
-      --surface: #ffffff;
-      --surface-border: rgba(0, 0, 0, 0.06);
-      --text-main: #111827;
-      --text-muted: #6b7280;
-      --primary: #059669;
-      --primary-glow: rgba(5, 150, 105, 0.15);
-      --accent: #7c3aed;
-      --accent-glow: rgba(124, 58, 237, 0.15);
+    .dark-mode {
+      --bg: #141008;
+      --surface: #1f180e;
+      --surface-border: #3d2e17;
+      --text-main: #fff6e5;
+      --text-muted: #cca97c;
+      --yellow-main: #ffd000;
+      --yellow-glow: rgba(255, 208, 0, 0.25);
     }
 
     * {
@@ -45,10 +46,13 @@
       background-color: var(--bg);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 30px 20px;
-      transition: background-color 0.4s ease, color 0.4s ease;
+      padding: 24px;
       display: flex;
       justify-content: center;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(255, 204, 0, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(255, 94, 0, 0.15) 0%, transparent 40%);
     }
 
     .container {
@@ -59,10 +63,10 @@
       gap: 24px;
     }
 
-    /* HEADER BENTO CONTAINER */
+    /* HEADER */
     header {
       background: var(--surface);
-      border: 1px solid var(--surface-border);
+      border: 2px solid var(--surface-border);
       border-radius: var(--card-radius);
       padding: 20px 32px;
       display: flex;
@@ -70,17 +74,18 @@
       align-items: center;
       gap: 20px;
       flex-wrap: wrap;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 12px 32px rgba(255, 94, 0, 0.08);
     }
 
     .logo {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-weight: 800;
-      font-size: 1.4rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 1.6rem;
       letter-spacing: -0.02em;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+      background: linear-gradient(135deg, var(--orange-vibrant), var(--pink-accent));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -88,48 +93,47 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
     }
 
     nav a {
       color: var(--text-muted);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.95rem;
       transition: all 0.2s;
     }
 
     nav a:hover {
-      color: var(--text-main);
+      color: var(--orange-vibrant);
     }
 
     .controles {
       display: flex;
-      gap: 8px;
+      gap: 10px;
     }
 
     .btn-icon {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--surface-border);
-      color: var(--text-main);
-      width: 42px;
-      height: 42px;
+      background: var(--yellow-main);
+      border: none;
+      color: #000;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.2s;
+      font-weight: bold;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 12px var(--yellow-glow);
     }
 
     .btn-icon:hover {
-      background: var(--primary-glow);
-      border-color: var(--primary);
-      color: var(--primary);
-      transform: translateY(-2px);
+      transform: scale(1.1) rotate(5deg);
     }
 
-    /* BENTO GRID LAYOUT */
+    /* BENTO GRID */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
@@ -138,7 +142,7 @@
 
     .bento-card {
       background: var(--surface);
-      border: 1px solid var(--surface-border);
+      border: 2px solid var(--surface-border);
       border-radius: var(--card-radius);
       padding: 32px;
       display: flex;
@@ -146,66 +150,98 @@
       justify-content: space-between;
       position: relative;
       overflow: hidden;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
     }
 
     .bento-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px var(--yellow-glow);
     }
 
-    /* TAMANHOS DO BENTO */
     .col-12 { grid-column: span 12; }
     .col-8 { grid-column: span 8; }
     .col-7 { grid-column: span 7; }
-    .col-6 { grid-column: span 6; }
     .col-5 { grid-column: span 5; }
     .col-4 { grid-column: span 4; }
 
-    /* CARD DE BOAS-VINDAS */
+    /* VIBRANT HERO */
+    .hero-card {
+      background: linear-gradient(135deg, var(--yellow-main), #ffaa00);
+      color: #2d1800;
+      border: none;
+    }
+
     .hero-title {
-      font-size: 2.2rem;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 16px;
       letter-spacing: -0.03em;
     }
 
     .hero-subtitle {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 500px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      opacity: 0.9;
+      max-width: 520px;
       margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--orange-vibrant);
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
 
     .image-wrapper {
       width: 100%;
-      height: 220px;
-      border-radius: 20px;
+      height: 200px;
+      border-radius: 24px;
       overflow: hidden;
-      margin-top: 16px;
     }
 
     .image-wrapper img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.9);
+    }
+
+    /* CARD FELICIDADE / FRASE */
+    .sun-card {
+      background: linear-gradient(135deg, var(--orange-vibrant), var(--pink-accent));
+      color: #ffffff;
+      border: none;
     }
 
     .quote-box {
-      background: var(--primary-glow);
-      border-left: 4px solid var(--primary);
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
       padding: 20px;
-      border-radius: 16px;
-      font-weight: 600;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-top: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
-    /* ESCUTA & FORMULÁRIO */
+    /* FORMULARIO ESCUTA */
+    h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
     .form-group {
       margin-top: 16px;
       display: flex;
@@ -214,34 +250,33 @@
     }
 
     textarea {
-      background: rgba(0, 0, 0, 0.2);
-      border: 1px solid var(--surface-border);
-      border-radius: 18px;
-      padding: 16px;
+      background: var(--bg);
+      border: 2px solid var(--surface-border);
+      border-radius: 20px;
+      padding: 18px;
       color: var(--text-main);
-      font-size: 0.95rem;
+      font-size: 1rem;
+      font-weight: 600;
       resize: vertical;
       min-height: 120px;
       outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .light-mode textarea {
-      background: rgba(0, 0, 0, 0.03);
+      transition: all 0.2s;
     }
 
     textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-glow);
+      border-color: var(--orange-vibrant);
+      box-shadow: 0 0 0 4px var(--orange-glow);
     }
 
     .btn-action {
-      background: var(--primary);
+      background: var(--orange-vibrant);
       color: #fff;
       border: none;
-      padding: 14px 28px;
+      padding: 16px 32px;
       border-radius: 100px;
-      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -249,34 +284,37 @@
       transition: all 0.2s;
       align-self: flex-start;
       margin-top: 16px;
+      box-shadow: 0 8px 20px var(--orange-glow);
     }
 
     .btn-action:hover {
-      box-shadow: 0 0 20px var(--primary-glow);
-      transform: translateY(-2px);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 28px var(--orange-glow);
     }
 
     /* QUIZ */
     .quiz-option {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--surface-border);
-      padding: 14px 20px;
-      border-radius: 16px;
-      margin-top: 8px;
+      background: var(--bg);
+      border: 2px solid var(--surface-border);
+      padding: 16px 20px;
+      border-radius: 18px;
+      margin-top: 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 12px;
+      font-weight: 600;
       transition: all 0.2s;
     }
 
     .quiz-option:hover {
-      background: var(--accent-glow);
-      border-color: var(--accent);
+      background: var(--yellow-glow);
+      border-color: var(--yellow-main);
     }
 
     .quiz-option input {
-      accent-color: var(--accent);
+      accent-color: var(--orange-vibrant);
+      transform: scale(1.2);
     }
 
     /* REFERÊNCIAS */
@@ -284,38 +322,34 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--surface-border);
+      padding: 18px;
+      background: var(--bg);
+      border-radius: 18px;
+      margin-top: 10px;
       text-decoration: none;
       color: var(--text-main);
-      font-weight: 600;
-    }
-
-    .ref-item:last-child {
-      border-bottom: none;
+      font-weight: 700;
+      transition: all 0.2s;
     }
 
     .ref-item:hover {
-      color: var(--primary);
+      background: var(--yellow-main);
+      color: #000;
+      transform: translateX(6px);
     }
 
-    /* FOOTER */
     footer {
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-weight: 600;
+      font-size: 0.9rem;
       padding: 20px 0;
     }
 
-    /* RESPONSIVIDADE */
     @media (max-width: 900px) {
-      .col-8, .col-7, .col-6, .col-5, .col-4 {
-        grid-column: span 12;
-      }
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+      .col-8, .col-7, .col-5, .col-4 { grid-column: span 12; }
+      header { flex-direction: column; align-items: flex-start; }
+      .hero-title { font-size: 2.2rem; }
     }
   </style>
 </head>
@@ -326,7 +360,7 @@
     <!-- HEADER -->
     <header>
       <div class="logo">
-        <i class="fas fa-leaf"></i> Portal da Alma
+        <i class="fas fa-sun" style="color: var(--yellow-main); -webkit-text-fill-color: initial;"></i> Portal da Alma
       </div>
       <nav>
         <a href="#inicio">Início</a>
@@ -335,96 +369,94 @@
         <a href="#fontes">Fontes</a>
       </nav>
       <div class="controles">
-        <button class="btn-icon" id="btnTheme" title="Alternar tema"><i class="fas fa-moon"></i></button>
-        <button class="btn-icon" id="btnFont" title="Aumentar texto"><i class="fas fa-font"></i></button>
+        <button class="btn-icon" id="btnTheme" title="Alternar Modo"><i class="fas fa-moon"></i></button>
+        <button class="btn-icon" id="btnFont" title="Aumentar Texto"><i class="fas fa-font"></i></button>
       </div>
     </header>
 
     <!-- BENTO GRID -->
     <div class="bento-grid">
 
-      <!-- CARD HERO (8 Colunas) -->
-      <div class="bento-card col-8" id="inicio">
+      <!-- HERO VIBRANTE (8 Colunas) -->
+      <div class="bento-card col-8 hero-card" id="inicio">
         <div>
-          <h1 class="hero-title">Espaço seguro para desacelerar e cuidar de você.</h1>
-          <p class="hero-subtitle">Encontre apoio emocional, ferramentas de reflexão e informações validadas em um só lugar.</p>
+          <span class="hero-tag"><i class="fas fa-bolt"></i> Energia & Acolhimento</span>
+          <h1 class="hero-title">Sua jornada merece luz, leveza e cor. ✨</h1>
+          <p class="hero-subtitle">Um refúgio vibrante para você desabafar, aprender sobre saúde emocional e renovar as energias.</p>
         </div>
         <div class="image-wrapper">
-          <img src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?w=1000&auto=format&fit=crop" alt="Natureza e Paz" />
+          <img src="https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?w=1000&auto=format&fit=crop" alt="Pessoas felizes no pôr do sol" />
         </div>
       </div>
 
-      <!-- CARD CITACAO (4 Colunas) -->
-      <div class="bento-card col-4" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), transparent);">
-        <i class="fas fa-quote-left" style="font-size: 2rem; color: var(--accent); margin-bottom: 20px;"></i>
-        <p id="fraseRotativa" style="font-size: 1.1rem; font-weight: 600; line-height: 1.5; min-height: 120px;">
-          "Sua saúde mental é uma prioridade, não um luxo."
+      <!-- BANNER SOL E FELICIDADE (4 Colunas) -->
+      <div class="bento-card col-4 sun-card">
+        <i class="fas fa-smile-beam" style="font-size: 3rem; margin-bottom: 16px;"></i>
+        <h3 style="font-family: 'Outfit'; font-size: 1.6rem; font-weight: 800;">Espalhe Luz</h3>
+        <p id="fraseRotativa" style="font-size: 1.1rem; font-weight: 600; margin-top: 12px; line-height: 1.4;">
+          "Pequenos momentos de alegria constroem grandes dias."
         </p>
-        <div class="quote-box" style="margin-top: 20px;">
-          <i class="fas fa-heart"></i> Lembre-se: Você não precisa carregar tudo sozinho.
+        <div class="quote-box">
+          <i class="fas fa-sparkles"></i> Você é mais forte do que imagina!
         </div>
       </div>
 
-      <!-- CARD ESCUTA (7 Colunas) -->
+      <!-- PORTAL DE ESCUTA (7 Colunas) -->
       <div class="bento-card col-7" id="escuta">
         <div>
-          <h2><i class="fas fa-comment-dots" style="color: var(--primary);"></i> Portal de Escuta</h2>
-          <p style="color: var(--text-muted); margin-top: 4px;">Um espaço anônimo para colocar seus sentimentos para fora.</p>
+          <h2><i class="fas fa-heart" style="color: var(--orange-vibrant);"></i> Espaço de Escuta</h2>
+          <p style="color: var(--text-muted); font-weight: 600;">Coloque pra fora tudo o que pesa na mente. O envio é anônimo.</p>
           
           <div class="form-group">
-            <textarea id="txtDesabafo" placeholder="Como você se sente hoje? Digite aqui..."></textarea>
+            <textarea id="txtDesabafo" placeholder="Como você está se sentindo hoje? Digite aqui sem filtros..."></textarea>
           </div>
           <button class="btn-action" id="btnEnviar">
-            <i class="fas fa-paper-plane"></i> Enviar Desabafo
+            <i class="fas fa-paper-plane"></i> Enviar Mensagem
           </button>
         </div>
-        <div id="msgFeedback" style="margin-top: 16px; display: none;" class="quote-box">
-          <i class="fas fa-check-circle"></i> Obrigado por compartilhar. Seu sentir é importante!
+        <div id="msgFeedback" style="margin-top: 16px; display: none; background: var(--yellow-glow); border-left: 4px solid var(--yellow-main);" class="quote-box">
+          <i class="fas fa-sun" style="color: var(--orange-vibrant);"></i> Obrigado por compartilhar. Seu sentir importa e você não está só!
         </div>
       </div>
 
-      <!-- CARD APOIO DE EMERGÊNCIA (5 Colunas) -->
-      <div class="bento-card col-5" style="border-color: rgba(239, 68, 68, 0.3);">
+      <!-- AJUDA RÁPIDA (5 Colunas) -->
+      <div class="bento-card col-5" style="border-color: var(--orange-vibrant);">
         <div>
-          <h3 style="color: #ef4444;"><i class="fas fa-phone-alt"></i> Precisa de Ajuda Agora?</h3>
-          <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.95rem;">
-            Se você estiver passando por um momento severo de crise, entre em contato imediatamente com serviços especializados:
+          <h2 style="color: var(--orange-vibrant);"><i class="fas fa-phone-alt"></i> Precisa de Ajuda?</h2>
+          <p style="color: var(--text-muted); font-weight: 600; margin-top: 8px;">
+            Se as coisas estiverem difíceis, procure apoio de um amigo, familiar ou serviço de emergência.
           </p>
         </div>
-        <div style="background: rgba(239, 68, 68, 0.1); padding: 20px; border-radius: 18px; margin-top: 20px;">
-          <strong style="font-size: 1.2rem; display: block; color: #ef4444;">Ligue 188 (CVV)</strong>
-          <span style="font-size: 0.85rem; color: var(--text-muted);">Atendimento gratuito, confidencial e 24 horas por dia.</span>
+        <div style="background: linear-gradient(135deg, var(--yellow-main), var(--orange-vibrant)); color: #000; padding: 20px; border-radius: 20px; margin-top: 20px;">
+          <strong style="font-family: 'Outfit'; font-size: 1.4rem; display: block;">CVV · Ligue 188</strong>
+          <span style="font-weight: 700; font-size: 0.9rem;">Atendimento gratuito, confidencial e 24 horas por dia.</span>
         </div>
       </div>
 
-      <!-- CARD QUIZ (12 Colunas) -->
+      <!-- QUIZ INTERATIVO (12 Colunas) -->
       <div class="bento-card col-12" id="quiz">
-        <h2><i class="fas fa-brain" style="color: var(--accent);"></i> Teste Interativo de Autocuidado</h2>
-        <p style="color: var(--text-muted); margin-top: 4px;">Responda para refletir sobre seus hábitos emocionais:</p>
+        <h2><i class="fas fa-gamepad" style="color: var(--orange-vibrant);"></i> Teste Interativo de Vibração</h2>
+        <p style="color: var(--text-muted); font-weight: 600;">Responda para refletir sobre sua rotina emocional:</p>
         
-        <div id="quizContainer" style="margin-top: 20px;"></div>
+        <div id="quizContainer" style="margin-top: 16px;"></div>
 
-        <div style="display: flex; gap: 16px; align-items: center; margin-top: 20px;">
-          <button class="btn-action" id="btnQuiz" style="background: var(--accent);">Verificar Resultado</button>
-          <span id="quizResultado" style="font-weight: 700; font-size: 1.1rem;"></span>
+        <div style="display: flex; gap: 16px; align-items: center; margin-top: 20px; flex-wrap: wrap;">
+          <button class="btn-action" id="btnQuiz">Verificar Resultado</button>
+          <span id="quizResultado" style="font-family: 'Outfit'; font-weight: 800; font-size: 1.2rem; color: var(--orange-vibrant);"></span>
         </div>
       </div>
 
-      <!-- CARD FONTES (12 Colunas) -->
+      <!-- FONTES (12 Colunas) -->
       <div class="bento-card col-12" id="fontes">
-        <h2><i class="fas fa-bookmark" style="color: var(--primary);"></i> Fontes e Canais Oficiais</h2>
-        <div style="margin-top: 16px;">
+        <h2><i class="fas fa-shield-alt" style="color: var(--pink-accent);"></i> Fontes e Redes de Apoio</h2>
+        <div style="margin-top: 12px; display: grid; gap: 10px;">
           <a href="https://cvv.org.br" target="_blank" class="ref-item">
             <span>Centro de Valorização da Vida (CVV)</span>
-            <i class="fas fa-external-link-alt"></i>
+            <i class="fas fa-arrow-right"></i>
           </a>
           <a href="https://www.gov.br/saude" target="_blank" class="ref-item">
-            <span>Ministério da Saúde — Saúde Mental</span>
-            <i class="fas fa-external-link-alt"></i>
-          </a>
-          <a href="https://www.who.int" target="_blank" class="ref-item">
-            <span>Organização Mundial da Saúde (OMS)</span>
-            <i class="fas fa-external-link-alt"></i>
+            <span>Ministério da Saúde · Canal de Saúde Mental</span>
+            <i class="fas fa-arrow-right"></i>
           </a>
         </div>
       </div>
@@ -432,67 +464,66 @@
     </div>
 
     <footer>
-      <p>© 2026 Portal da Alma · Projeto Informativo e Educacional.</p>
+      <p>© 2026 Portal da Alma · Espalhando cor e vida todos os dias. ☀️</p>
     </footer>
 
   </div>
 
   <script>
-    // TEMA (LIGHT / DARK)
+    // MODO ESCURO / CLARO
     const btnTheme = document.getElementById('btnTheme');
     btnTheme.addEventListener('click', () => {
-      document.body.classList.toggle('light-mode');
-      const isLight = document.body.classList.contains('light-mode');
-      btnTheme.innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      btnTheme.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
     });
 
-    // FONTE
-    let fontSizeLevel = 0;
+    // TAMANHO DO TEXTO
+    let fontLevel = 0;
     document.getElementById('btnFont').addEventListener('click', () => {
-      fontSizeLevel = (fontSizeLevel + 1) % 3;
-      document.body.style.fontSize = fontSizeLevel === 0 ? '100%' : fontSizeLevel === 1 ? '110%' : '120%';
+      fontLevel = (fontLevel + 1) % 3;
+      document.body.style.fontSize = fontLevel === 0 ? '100%' : fontLevel === 1 ? '110%' : '120%';
     });
 
-    // FRASES ROTATIVAS
+    // ROTATOR DE FRASES
     const frases = [
-      '"Sua saúde mental é uma prioridade, não um luxo."',
-      '"Pequenos passos diários também são avanços."',
-      '"Pedir ajuda é um ato de extrema coragem."',
-      '"Respire fundo. Esse momento também vai passar."'
+      '"Pequenos momentos de alegria constroem grandes dias."',
+      '"Permita-se brilhar no seu próprio tempo."',
+      '"Cuidar da mente é a melhor forma de plantar felicidade."',
+      '"Respire fundo e celebre o quanto você já caminhou!"'
     ];
     let fIdx = 0;
     setInterval(() => {
       fIdx = (fIdx + 1) % frases.length;
       document.getElementById('fraseRotativa').textContent = frases[fIdx];
-    }, 5000);
+    }, 4500);
 
     // FORMULARIO ESCUTA
     document.getElementById('btnEnviar').addEventListener('click', () => {
       const txt = document.getElementById('txtDesabafo').value.trim();
-      const fb = document.getElementById('msgFeedback');
       if(txt.length > 0) {
-        fb.style.display = 'flex';
+        document.getElementById('msgFeedback').style.display = 'block';
         document.getElementById('txtDesabafo').value = '';
       }
     });
 
-    // QUIZ SIMPLES
+    // QUIZ
     const perguntas = [
       {
-        q: "1. Como você costuma reagir quando se sente sobrecarregado?",
-        o: ["Tento abraçar tudo e ignorar o cansaço", "Faço uma pausa e organizo minhas prioridades", "Me isolo completamente das pessoas"]
+        q: "1. O que mais te devolve energia em um dia cansativo?",
+        o: ["Ouvir uma música animada ou se mexer", "Conversar com quem eu amo", "Ficar um tempo em silêncio no meu canto"]
       },
       {
-        q: "2. Com que frequência você reserva momentos para o seu lazer?",
-        o: ["Raramente / Quase nunca", "Frequentemente, é minha prioridade", "Apenas quando sobra algum tempo"]
+        q: "2. Como você cuida da sua felicidade no dia a dia?",
+        o: ["Celebrando minhas pequenas conquistas", "Reservando tempo para hobbies", "Ainda estou aprendendo a priorizar isso"]
       }
     ];
 
     const qContainer = document.getElementById('quizContainer');
     perguntas.forEach((p, i) => {
       const qDiv = document.createElement('div');
-      qDiv.style.marginBottom = '20px';
-      qDiv.innerHTML = `<strong style="display:block; margin-bottom:8px;">${p.q}</strong>`;
+      qDiv.style.marginBottom = '16px';
+      qDiv.innerHTML = `<strong style="font-family: 'Outfit'; font-size: 1.1rem; display:block; margin-bottom:8px;">${p.q}</strong>`;
       
       p.o.forEach((opt, oIdx) => {
         qDiv.innerHTML += `
@@ -507,9 +538,8 @@
 
     document.getElementById('btnQuiz').addEventListener('click', () => {
       const res = document.getElementById('quizResultado');
-      res.textContent = "Respostas registradas! Priorize sempre o seu bem-estar e limites.";
-      res.style.color = "var(--primary)";
+      res.textContent = "✨ Incrível! Continuar conectado com o que te faz bem é o melhor caminho!";
     });
   </script>
 </body>
-</html>MM
+</html>
