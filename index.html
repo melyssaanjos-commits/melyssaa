@@ -4,151 +4,103 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🌿 Portal da Alma · Saúde Emocional</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg-light: #f3f0ec;
-      --text-light: #1c1917;
-      --glass-light: rgba(255, 255, 255, 0.65);
-      --glass-border-light: rgba(255, 255, 255, 0.8);
-      
-      --bg-dark: #0a0c10;
-      --text-dark: #f0f4f8;
-      --glass-dark: rgba(18, 22, 31, 0.65);
-      --glass-border-dark: rgba(255, 255, 255, 0.08);
-
-      --primary: #e05263;
-      --primary-glow: rgba(224, 82, 99, 0.35);
-      --secondary: #3b82f6;
+      --bg: #0d0f12;
+      --surface: #161920;
+      --surface-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --primary: #10b981;
+      --primary-glow: rgba(16, 185, 129, 0.25);
       --accent: #8b5cf6;
-      --card-radius: 32px;
+      --accent-glow: rgba(139, 92, 246, 0.25);
+      --card-radius: 28px;
+    }
+
+    .light-mode {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-border: rgba(0, 0, 0, 0.06);
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --primary: #059669;
+      --primary-glow: rgba(5, 150, 105, 0.15);
+      --accent: #7c3aed;
+      --accent-glow: rgba(124, 58, 237, 0.15);
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-light);
-      color: var(--text-light);
+      background-color: var(--bg);
+      color: var(--text-main);
       min-height: 100vh;
       padding: 30px 20px;
-      transition: background-color 0.5s ease, color 0.5s ease;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Fundo Aurora Animado */
-    body::before, body::after {
-      content: '';
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(120px);
-      z-index: -1;
-      opacity: 0.5;
-      animation: float 18s ease-in-out infinite alternate;
-    }
-
-    body::before {
-      width: 450px;
-      height: 450px;
-      background: radial-gradient(circle, var(--primary), var(--accent));
-      top: -100px;
-      left: -100px;
-    }
-
-    body::after {
-      width: 550px;
-      height: 550px;
-      background: radial-gradient(circle, var(--secondary), #06b6d4);
-      bottom: -150px;
-      right: -150px;
-      animation-delay: -9s;
-    }
-
-    @keyframes float {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(80px, 50px) scale(1.1); }
-      100% { transform: translate(-40px, 80px) scale(0.95); }
-    }
-
-    body.dark-mode {
-      background-color: var(--bg-dark);
-      color: var(--text-dark);
+      transition: background-color 0.4s ease, color 0.4s ease;
+      display: flex;
+      justify-content: center;
     }
 
     .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      background: var(--glass-light);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border-radius: 40px;
-      padding: 40px;
-      border: 1px solid var(--glass-border-light);
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05);
-      transition: all 0.4s ease;
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
 
-    body.dark-mode .container {
-      background: var(--glass-dark);
-      border-color: var(--glass-border-dark);
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-    }
-
-    /* HEADER */
+    /* HEADER BENTO CONTAINER */
     header {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--card-radius);
+      padding: 20px 32px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 24px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-      margin-bottom: 36px;
       gap: 20px;
       flex-wrap: wrap;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     }
 
-    body.dark-mode header {
-      border-bottom-color: rgba(255, 255, 255, 0.06);
-    }
-
-    .logo h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: 2.2rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .logo {
       display: flex;
       align-items: center;
       gap: 12px;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
+      gap: 24px;
     }
 
     nav a {
+      color: var(--text-muted);
       text-decoration: none;
       font-weight: 600;
-      color: inherit;
-      opacity: 0.8;
       font-size: 0.95rem;
-      transition: all 0.3s ease;
-      position: relative;
+      transition: all 0.2s;
     }
 
     nav a:hover {
-      opacity: 1;
-      transform: translateY(-1px);
+      color: var(--text-main);
     }
 
     .controles {
@@ -156,452 +108,408 @@
       gap: 8px;
     }
 
-    .btn {
-      border: none;
-      background: rgba(255, 255, 255, 0.5);
-      backdrop-filter: blur(8px);
-      padding: 10px 18px;
-      border-radius: 100px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      color: inherit;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-      background: rgba(255, 255, 255, 0.9);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      border: none;
-      color: #fff;
-      box-shadow: 0 8px 20px var(--primary-glow);
-    }
-
-    .btn-primary:hover {
-      box-shadow: 0 12px 28px var(--primary-glow);
-      color: #fff;
-    }
-
-    body.dark-mode .btn {
+    .btn-icon {
       background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--surface-border);
+      color: var(--text-main);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
-    /* CARDS */
-    .card {
-      background: rgba(255, 255, 255, 0.4);
-      backdrop-filter: blur(10px);
-      border-radius: var(--card-radius);
-      padding: 36px;
-      margin-bottom: 32px;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      transition: all 0.3s ease;
-    }
-
-    body.dark-mode .card {
-      background: rgba(255, 255, 255, 0.02);
-      border-color: rgba(255, 255, 255, 0.05);
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
-    }
-
-    .destaque-imagem {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-      border-radius: 24px;
-      margin: 20px 0;
-      transition: transform 0.5s ease;
-    }
-
-    .card:hover .destaque-imagem {
-      transform: scale(1.01);
-    }
-
-    .frase-acolhimento {
-      font-size: 1.15rem;
-      padding: 20px 24px;
-      border-radius: 20px;
-      background: rgba(224, 82, 99, 0.08);
-      border-left: 4px solid var(--primary);
-      font-weight: 500;
-      margin-top: 20px;
-    }
-
-    /* FORM */
-    .form-group {
-      margin: 24px 0 16px;
-    }
-
-    label {
-      font-weight: 600;
-      display: block;
-      margin-bottom: 10px;
-    }
-
-    textarea {
-      width: 100%;
-      padding: 18px 22px;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      border-radius: 20px;
-      font-size: 1rem;
-      background: rgba(255, 255, 255, 0.6);
-      font-family: inherit;
-      color: inherit;
-      transition: all 0.3s ease;
-      min-height: 130px;
-      resize: vertical;
-    }
-
-    textarea:focus {
-      outline: none;
+    .btn-icon:hover {
+      background: var(--primary-glow);
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px var(--primary-glow);
-      background: rgba(255, 255, 255, 0.9);
+      color: var(--primary);
+      transform: translateY(-2px);
     }
 
-    body.dark-mode textarea {
-      background: rgba(0, 0, 0, 0.2);
-      border-color: rgba(255, 255, 255, 0.1);
-    }
-
-    .mensagem-automatica {
-      padding: 18px 24px;
-      border-radius: 20px;
-      margin: 20px 0;
-      font-weight: 500;
-      background: rgba(59, 130, 246, 0.08);
-      border-left: 4px solid var(--secondary);
-    }
-
-    .frases-motivacionais {
-      padding: 16px 20px;
-      border-radius: 16px;
-      font-style: italic;
-      opacity: 0.9;
-      background: rgba(0, 0, 0, 0.02);
-      margin: 12px 0;
-    }
-
-    .orientacoes {
-      padding: 24px;
-      border-radius: 20px;
-      background: rgba(139, 92, 246, 0.05);
-      border: 1px dashed rgba(139, 92, 246, 0.3);
-      margin-top: 24px;
-    }
-
-    /* QUIZ */
-    .pergunta {
-      font-weight: 700;
-      font-size: 1.1rem;
-      margin: 24px 0 12px;
-    }
-
-    .opcoes {
+    /* BENTO GRID LAYOUT */
+    .bento-grid {
       display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--card-radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* TAMANHOS DO BENTO */
+    .col-12 { grid-column: span 12; }
+    .col-8 { grid-column: span 8; }
+    .col-7 { grid-column: span 7; }
+    .col-6 { grid-column: span 6; }
+    .col-5 { grid-column: span 5; }
+    .col-4 { grid-column: span 4; }
+
+    /* CARD DE BOAS-VINDAS */
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin-bottom: 24px;
+    }
+
+    .image-wrapper {
+      width: 100%;
+      height: 220px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.9);
+    }
+
+    .quote-box {
+      background: var(--primary-glow);
+      border-left: 4px solid var(--primary);
+      padding: 20px;
+      border-radius: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ESCUTA & FORMULÁRIO */
+    .form-group {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
 
-    .opcoes label {
-      font-weight: 400;
-      padding: 12px 20px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.02);
-      border: 1px solid rgba(0, 0, 0, 0.04);
+    textarea {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--surface-border);
+      border-radius: 18px;
+      padding: 16px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      resize: vertical;
+      min-height: 120px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .light-mode textarea {
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .btn-action {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+      align-self: flex-start;
+      margin-top: 16px;
+    }
+
+    .btn-action:hover {
+      box-shadow: 0 0 20px var(--primary-glow);
+      transform: translateY(-2px);
+    }
+
+    /* QUIZ */
+    .quiz-option {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--surface-border);
+      padding: 14px 20px;
+      border-radius: 16px;
+      margin-top: 8px;
+      cursor: pointer;
       display: flex;
       align-items: center;
       gap: 12px;
+      transition: all 0.2s;
     }
 
-    body.dark-mode .opcoes label {
-      background: rgba(255, 255, 255, 0.02);
-      border-color: rgba(255, 255, 255, 0.05);
+    .quiz-option:hover {
+      background: var(--accent-glow);
+      border-color: var(--accent);
     }
 
-    .opcoes label:hover {
-      background: rgba(224, 82, 99, 0.08);
-      border-color: var(--primary);
-    }
-
-    .resultado-quiz {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-top: 20px;
-      padding: 16px 24px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.5);
-      display: inline-block;
+    .quiz-option input {
+      accent-color: var(--accent);
     }
 
     /* REFERÊNCIAS */
-    .ref-lista {
-      list-style: none;
-    }
-
-    .ref-lista li {
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    .ref-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-    }
-
-    .ref-lista a {
-      color: inherit;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--surface-border);
       text-decoration: none;
+      color: var(--text-main);
       font-weight: 600;
-      transition: color 0.2s;
     }
 
-    .ref-lista a:hover {
+    .ref-item:last-child {
+      border-bottom: none;
+    }
+
+    .ref-item:hover {
       color: var(--primary);
     }
 
-    /* FOOTER & BOTÃO TOPO */
+    /* FOOTER */
     footer {
       text-align: center;
-      margin-top: 40px;
-      opacity: 0.7;
-      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 20px 0;
     }
 
-    #btnTopo {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: white;
-      border: none;
-      box-shadow: 0 10px 20px var(--primary-glow);
-      cursor: pointer;
-      opacity: 0;
-      transform: scale(0.8);
-      transition: all 0.3s ease;
-      z-index: 100;
-    }
-
-    #btnTopo.visible {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    @media (max-width: 768px) {
-      .container { padding: 24px; }
-      header { flex-direction: column; align-items: flex-start; }
+    /* RESPONSIVIDADE */
+    @media (max-width: 900px) {
+      .col-8, .col-7, .col-6, .col-5, .col-4 {
+        grid-column: span 12;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="container" id="topo">
+  <div class="container">
+    
+    <!-- HEADER -->
     <header>
       <div class="logo">
-        <h1><i class="fas fa-leaf"></i> Portal da Alma</h1>
+        <i class="fas fa-leaf"></i> Portal da Alma
       </div>
       <nav>
-        <a href="#inicio"><i class="fas fa-home"></i> Início</a>
-        <a href="#escuta"><i class="fas fa-heart"></i> Escuta</a>
-        <a href="#quiz"><i class="fas fa-sparkles"></i> Quiz</a>
-        <a href="#referencias"><i class="fas fa-book-open"></i> Fontes</a>
+        <a href="#inicio">Início</a>
+        <a href="#escuta">Escuta</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#fontes">Fontes</a>
       </nav>
       <div class="controles">
-        <button class="btn" id="btnAumentarFonte" title="Aumentar fonte"><i class="fas fa-font"></i> A+</button>
-        <button class="btn" id="btnAltoContraste" title="Alto contraste"><i class="fas fa-adjust"></i></button>
-        <button class="btn" id="btnModoEscuro"><i class="fas fa-moon"></i> Escuro</button>
+        <button class="btn-icon" id="btnTheme" title="Alternar tema"><i class="fas fa-moon"></i></button>
+        <button class="btn-icon" id="btnFont" title="Aumentar texto"><i class="fas fa-font"></i></button>
       </div>
     </header>
 
-    <!-- INÍCIO -->
-    <section id="inicio">
-      <div class="card">
-        <h2 style="font-family: 'Syne', sans-serif; font-size: 2rem;">
-          Seu espaço seguro de acolhimento 🕊️
-        </h2>
-        <p style="margin-top: 8px; opacity: 0.8;">Cuidado emocional, escuta e informação transparente.</p>
-        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000&h=280&fit=crop" alt="Acolhimento" class="destaque-imagem" />
-        <div class="frase-acolhimento">
-          <i class="fas fa-quote-left" style="color: var(--primary); margin-right: 8px;"></i>
-          Sua saúde emocional importa. Você não precisa carregar o mundo nas costas sozinho.
+    <!-- BENTO GRID -->
+    <div class="bento-grid">
+
+      <!-- CARD HERO (8 Colunas) -->
+      <div class="bento-card col-8" id="inicio">
+        <div>
+          <h1 class="hero-title">Espaço seguro para desacelerar e cuidar de você.</h1>
+          <p class="hero-subtitle">Encontre apoio emocional, ferramentas de reflexão e informações validadas em um só lugar.</p>
+        </div>
+        <div class="image-wrapper">
+          <img src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?w=1000&auto=format&fit=crop" alt="Natureza e Paz" />
         </div>
       </div>
-    </section>
 
-    <!-- ESCUTA -->
-    <section id="escuta">
-      <div class="card">
-        <h2 style="font-family: 'Syne', sans-serif; font-size: 1.6rem;">
-          <i class="fas fa-comment-medical" style="color: var(--primary);"></i> Portal de Escuta
-        </h2>
-        <div class="form-group">
-          <label for="desabafo">O que está na sua mente agora?</label>
-          <textarea id="desabafo" placeholder="Escreva livremente aqui..."></textarea>
-        </div>
-        <button class="btn btn-primary" id="btnEnviarDesabafo">
-          <i class="fas fa-paper-plane"></i> Compartilhar
-        </button>
-
-        <div id="mensagemAcolhimento" class="mensagem-automatica">
-          <i class="fas fa-heart" style="color: var(--primary);"></i> Estamos aqui por você. O seu sentir é totalmente válido.
-        </div>
-
-        <div id="fraseMotivacional" class="frases-motivacionais"></div>
-
-        <div class="orientacoes">
-          <h4><i class="fas fa-life-ring"></i> Precisa de ajuda imediata?</h4>
-          <p style="margin-top: 8px;">Converse com alguém de confiança ou ligue para o <strong>CVV no número 188</strong> (gratuito e 24h).</p>
+      <!-- CARD CITACAO (4 Colunas) -->
+      <div class="bento-card col-4" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), transparent);">
+        <i class="fas fa-quote-left" style="font-size: 2rem; color: var(--accent); margin-bottom: 20px;"></i>
+        <p id="fraseRotativa" style="font-size: 1.1rem; font-weight: 600; line-height: 1.5; min-height: 120px;">
+          "Sua saúde mental é uma prioridade, não um luxo."
+        </p>
+        <div class="quote-box" style="margin-top: 20px;">
+          <i class="fas fa-heart"></i> Lembre-se: Você não precisa carregar tudo sozinho.
         </div>
       </div>
-    </section>
 
-    <!-- QUIZ -->
-    <section id="quiz">
-      <div class="card">
-        <h2 style="font-family: 'Syne', sans-serif; font-size: 1.6rem;">
-          <i class="fas fa-brain" style="color: var(--accent);"></i> Quiz de Autoconhecimento
-        </h2>
-        <div id="quizContainer"></div>
-        <button class="btn btn-primary" id="btnVerificarQuiz" style="margin-top: 20px;">
-          <i class="fas fa-check"></i> Verificar respostas
-        </button>
-        <div id="resultadoQuiz" class="resultado-quiz" style="display: none;"></div>
+      <!-- CARD ESCUTA (7 Colunas) -->
+      <div class="bento-card col-7" id="escuta">
+        <div>
+          <h2><i class="fas fa-comment-dots" style="color: var(--primary);"></i> Portal de Escuta</h2>
+          <p style="color: var(--text-muted); margin-top: 4px;">Um espaço anônimo para colocar seus sentimentos para fora.</p>
+          
+          <div class="form-group">
+            <textarea id="txtDesabafo" placeholder="Como você se sente hoje? Digite aqui..."></textarea>
+          </div>
+          <button class="btn-action" id="btnEnviar">
+            <i class="fas fa-paper-plane"></i> Enviar Desabafo
+          </button>
+        </div>
+        <div id="msgFeedback" style="margin-top: 16px; display: none;" class="quote-box">
+          <i class="fas fa-check-circle"></i> Obrigado por compartilhar. Seu sentir é importante!
+        </div>
       </div>
-    </section>
 
-    <!-- REFERÊNCIAS -->
-    <section id="referencias">
-      <div class="card">
-        <h2 style="font-family: 'Syne', sans-serif; font-size: 1.6rem;">
-          <i class="fas fa-shield-alt" style="color: var(--secondary);"></i> Referências Confiáveis
-        </h2>
-        <ul class="ref-lista" style="margin-top: 16px;">
-          <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> <a href="https://www.gov.br/saude" target="_blank">Ministério da Saúde</a></li>
-          <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> <a href="https://cvv.org.br" target="_blank">CVV — Centro de Valorização da Vida</a></li>
-          <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> <a href="https://www.who.int" target="_blank">OMS — Organização Mundial da Saúde</a></li>
-        </ul>
+      <!-- CARD APOIO DE EMERGÊNCIA (5 Colunas) -->
+      <div class="bento-card col-5" style="border-color: rgba(239, 68, 68, 0.3);">
+        <div>
+          <h3 style="color: #ef4444;"><i class="fas fa-phone-alt"></i> Precisa de Ajuda Agora?</h3>
+          <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.95rem;">
+            Se você estiver passando por um momento severo de crise, entre em contato imediatamente com serviços especializados:
+          </p>
+        </div>
+        <div style="background: rgba(239, 68, 68, 0.1); padding: 20px; border-radius: 18px; margin-top: 20px;">
+          <strong style="font-size: 1.2rem; display: block; color: #ef4444;">Ligue 188 (CVV)</strong>
+          <span style="font-size: 0.85rem; color: var(--text-muted);">Atendimento gratuito, confidencial e 24 horas por dia.</span>
+        </div>
       </div>
-    </section>
+
+      <!-- CARD QUIZ (12 Colunas) -->
+      <div class="bento-card col-12" id="quiz">
+        <h2><i class="fas fa-brain" style="color: var(--accent);"></i> Teste Interativo de Autocuidado</h2>
+        <p style="color: var(--text-muted); margin-top: 4px;">Responda para refletir sobre seus hábitos emocionais:</p>
+        
+        <div id="quizContainer" style="margin-top: 20px;"></div>
+
+        <div style="display: flex; gap: 16px; align-items: center; margin-top: 20px;">
+          <button class="btn-action" id="btnQuiz" style="background: var(--accent);">Verificar Resultado</button>
+          <span id="quizResultado" style="font-weight: 700; font-size: 1.1rem;"></span>
+        </div>
+      </div>
+
+      <!-- CARD FONTES (12 Colunas) -->
+      <div class="bento-card col-12" id="fontes">
+        <h2><i class="fas fa-bookmark" style="color: var(--primary);"></i> Fontes e Canais Oficiais</h2>
+        <div style="margin-top: 16px;">
+          <a href="https://cvv.org.br" target="_blank" class="ref-item">
+            <span>Centro de Valorização da Vida (CVV)</span>
+            <i class="fas fa-external-link-alt"></i>
+          </a>
+          <a href="https://www.gov.br/saude" target="_blank" class="ref-item">
+            <span>Ministério da Saúde — Saúde Mental</span>
+            <i class="fas fa-external-link-alt"></i>
+          </a>
+          <a href="https://www.who.int" target="_blank" class="ref-item">
+            <span>Organização Mundial da Saúde (OMS)</span>
+            <i class="fas fa-external-link-alt"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
 
     <footer>
-      <p>© 2026 Portal da Alma · Projeto educacional de acolhimento.</p>
+      <p>© 2026 Portal da Alma · Projeto Informativo e Educacional.</p>
     </footer>
+
   </div>
 
-  <button id="btnTopo" title="Voltar ao topo"><i class="fas fa-arrow-up"></i></button>
-
   <script>
-    (function() {
-      'use strict';
+    // TEMA (LIGHT / DARK)
+    const btnTheme = document.getElementById('btnTheme');
+    btnTheme.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      btnTheme.innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
 
-      // Dark Mode
-      const btnDark = document.getElementById('btnModoEscuro');
-      btnDark.addEventListener('click', () => {
-        document.body.classList.toggle('dark-mode');
-        const isDark = document.body.classList.contains('dark-mode');
-        btnDark.innerHTML = isDark ? '<i class="fas fa-sun"></i> Claro' : '<i class="fas fa-moon"></i> Escuro';
+    // FONTE
+    let fontSizeLevel = 0;
+    document.getElementById('btnFont').addEventListener('click', () => {
+      fontSizeLevel = (fontSizeLevel + 1) % 3;
+      document.body.style.fontSize = fontSizeLevel === 0 ? '100%' : fontSizeLevel === 1 ? '110%' : '120%';
+    });
+
+    // FRASES ROTATIVAS
+    const frases = [
+      '"Sua saúde mental é uma prioridade, não um luxo."',
+      '"Pequenos passos diários também são avanços."',
+      '"Pedir ajuda é um ato de extrema coragem."',
+      '"Respire fundo. Esse momento também vai passar."'
+    ];
+    let fIdx = 0;
+    setInterval(() => {
+      fIdx = (fIdx + 1) % frases.length;
+      document.getElementById('fraseRotativa').textContent = frases[fIdx];
+    }, 5000);
+
+    // FORMULARIO ESCUTA
+    document.getElementById('btnEnviar').addEventListener('click', () => {
+      const txt = document.getElementById('txtDesabafo').value.trim();
+      const fb = document.getElementById('msgFeedback');
+      if(txt.length > 0) {
+        fb.style.display = 'flex';
+        document.getElementById('txtDesabafo').value = '';
+      }
+    });
+
+    // QUIZ SIMPLES
+    const perguntas = [
+      {
+        q: "1. Como você costuma reagir quando se sente sobrecarregado?",
+        o: ["Tento abraçar tudo e ignorar o cansaço", "Faço uma pausa e organizo minhas prioridades", "Me isolo completamente das pessoas"]
+      },
+      {
+        q: "2. Com que frequência você reserva momentos para o seu lazer?",
+        o: ["Raramente / Quase nunca", "Frequentemente, é minha prioridade", "Apenas quando sobra algum tempo"]
+      }
+    ];
+
+    const qContainer = document.getElementById('quizContainer');
+    perguntas.forEach((p, i) => {
+      const qDiv = document.createElement('div');
+      qDiv.style.marginBottom = '20px';
+      qDiv.innerHTML = `<strong style="display:block; margin-bottom:8px;">${p.q}</strong>`;
+      
+      p.o.forEach((opt, oIdx) => {
+        qDiv.innerHTML += `
+          <label class="quiz-option">
+            <input type="radio" name="q${i}" value="${oIdx}">
+            <span>${opt}</span>
+          </label>
+        `;
       });
+      qContainer.appendChild(qDiv);
+    });
 
-      // Fonte
-      let fontInc = 0;
-      document.getElementById('btnAumentarFonte').addEventListener('click', () => {
-        const container = document.querySelector('.container');
-        fontInc = (fontInc + 1) % 3;
-        container.style.fontSize = (16 + fontInc * 2) + 'px';
-      });
-
-      // Alto Contraste
-      document.getElementById('btnAltoContraste').addEventListener('click', () => {
-        document.body.style.filter = document.body.style.filter ? '' : 'contrast(1.6) saturate(1.2)';
-      });
-
-      // Topo
-      const btnTopo = document.getElementById('btnTopo');
-      window.addEventListener('scroll', () => {
-        btnTopo.classList.toggle('visible', window.scrollY > 300);
-      });
-      btnTopo.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-      // Frases Rotativas
-      const frases = [
-        "“Cuidar de si é um ato de coragem.”",
-        "“Sua trajetória tem valor. Vá no seu tempo.”",
-        "“Não tenha medo de pedir apoio quando desacelerar for preciso.”"
-      ];
-      let fIndex = 0;
-      const fEl = document.getElementById('fraseMotivacional');
-      const rodarFrase = () => {
-        fEl.style.opacity = 0;
-        setTimeout(() => {
-          fEl.textContent = frases[fIndex % frases.length];
-          fEl.style.opacity = 1;
-          fIndex++;
-        }, 300);
-      };
-      rodarFrase();
-      setInterval(rodarFrase, 6000);
-
-      // Quiz
-      const perguntas = [
-        {
-          p: "1. Qual atitude demonstra verdadeiro suporte a alguém angustiado?",
-          o: ["Oferecer uma escuta sem julgamentos", "Minimizar o problema dizendo que passa rápido", "Mudar de assunto"],
-          c: 0
-        },
-        {
-          p: "2. Praticar o autocuidado emocional significa:",
-          o: ["Evitar qualquer tipo de desafio", "Respeitar seus próprios limites mentais e físicos", "Guardar sentimentos ruins só para você"],
-          c: 1
-        }
-      ];
-
-      const quizContainer = document.getElementById('quizContainer');
-      perguntas.forEach((p, idx) => {
-        const pDiv = document.createElement('div');
-        pDiv.className = 'pergunta';
-        pDiv.textContent = p.p;
-
-        const oDiv = document.createElement('div');
-        oDiv.className = 'opcoes';
-
-        p.o.forEach((opt, i) => {
-          const label = document.createElement('label');
-          label.innerHTML = `<input type="radio" name="q${idx}" value="${i}"> ${opt}`;
-          oDiv.appendChild(label);
-        });
-
-        quizContainer.appendChild(pDiv);
-        quizContainer.appendChild(oDiv);
-      });
-
-      document.getElementById('btnVerificarQuiz').addEventListener('click', () => {
-        let acertos = 0;
-        perguntas.forEach((p, idx) => {
-          const selected = document.querySelector(`input[name="q${idx}"]:checked`);
-          if (selected && parseInt(selected.value) === p.c) acertos++;
-        });
-
-        const res = document.getElementById('resultadoQuiz');
-        res.style.display = 'inline-block';
-        res.textContent = `Você acertou ${acertos} de ${perguntas.length} questões!`;
-      });
-    })();
+    document.getElementById('btnQuiz').addEventListener('click', () => {
+      const res = document.getElementById('quizResultado');
+      res.textContent = "Respostas registradas! Priorize sempre o seu bem-estar e limites.";
+      res.style.color = "var(--primary)";
+    });
   </script>
 </body>
-</html>
+</html>MM
