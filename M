@@ -1,545 +1,2479 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>✨ Portal da Alma · Energia & Vida</title>
-  
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    :root {
-      --bg: #fffaed;
-      --surface: #ffffff;
-      --surface-border: #ffe8b2;
-      --text-main: #2d1800;
-      --text-muted: #7a5c36;
-      
-      --yellow-main: #ffcc00;
-      --yellow-glow: rgba(255, 204, 0, 0.4);
-      --orange-vibrant: #ff5e00;
-      --orange-glow: rgba(255, 94, 0, 0.3);
-      --pink-accent: #ff0077;
-      
-      --card-radius: 32px;
-    }
+    <title>Equilibra | Portal de Saúde Emocional</title>
 
-    .dark-mode {
-      --bg: #141008;
-      --surface: #1f180e;
-      --surface-border: #3d2e17;
-      --text-main: #fff6e5;
-      --text-muted: #cca97c;
-      --yellow-main: #ffd000;
-      --yellow-glow: rgba(255, 208, 0, 0.25);
-    }
+    <link rel="stylesheet" href="style.css">
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
+    <!-- Ícones -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 24px;
-      display: flex;
-      justify-content: center;
-      transition: background-color 0.4s ease, color 0.4s ease;
-      background-image: 
-        radial-gradient(circle at 10% 10%, rgba(255, 204, 0, 0.2) 0%, transparent 40%),
-        radial-gradient(circle at 90% 90%, rgba(255, 94, 0, 0.15) 0%, transparent 40%);
-    }
-
-    .container {
-      max-width: 1200px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    /* HEADER */
-    header {
-      background: var(--surface);
-      border: 2px solid var(--surface-border);
-      border-radius: var(--card-radius);
-      padding: 20px 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      box-shadow: 0 12px 32px rgba(255, 94, 0, 0.08);
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 900;
-      font-size: 1.6rem;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, var(--orange-vibrant), var(--pink-accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: all 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--orange-vibrant);
-    }
-
-    .controles {
-      display: flex;
-      gap: 10px;
-    }
-
-    .btn-icon {
-      background: var(--yellow-main);
-      border: none;
-      color: #000;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-weight: bold;
-      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-      box-shadow: 0 4px 12px var(--yellow-glow);
-    }
-
-    .btn-icon:hover {
-      transform: scale(1.1) rotate(5deg);
-    }
-
-    /* BENTO GRID */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 20px;
-    }
-
-    .bento-card {
-      background: var(--surface);
-      border: 2px solid var(--surface-border);
-      border-radius: var(--card-radius);
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
-    }
-
-    .bento-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px var(--yellow-glow);
-    }
-
-    .col-12 { grid-column: span 12; }
-    .col-8 { grid-column: span 8; }
-    .col-7 { grid-column: span 7; }
-    .col-5 { grid-column: span 5; }
-    .col-4 { grid-column: span 4; }
-
-    /* VIBRANT HERO */
-    .hero-card {
-      background: linear-gradient(135deg, var(--yellow-main), #ffaa00);
-      color: #2d1800;
-      border: none;
-    }
-
-    .hero-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 2.8rem;
-      font-weight: 900;
-      line-height: 1.1;
-      margin-bottom: 16px;
-      letter-spacing: -0.03em;
-    }
-
-    .hero-subtitle {
-      font-size: 1.15rem;
-      font-weight: 600;
-      opacity: 0.9;
-      max-width: 520px;
-      margin-bottom: 24px;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #ffffff;
-      padding: 8px 18px;
-      border-radius: 100px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      color: var(--orange-vibrant);
-      margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-    .image-wrapper {
-      width: 100%;
-      height: 200px;
-      border-radius: 24px;
-      overflow: hidden;
-    }
-
-    .image-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* CARD FELICIDADE / FRASE */
-    .sun-card {
-      background: linear-gradient(135deg, var(--orange-vibrant), var(--pink-accent));
-      color: #ffffff;
-      border: none;
-    }
-
-    .quote-box {
-      background: rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(10px);
-      border-radius: 20px;
-      padding: 20px;
-      font-weight: 700;
-      font-size: 1.1rem;
-      margin-top: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
-
-    /* FORMULARIO ESCUTA */
-    h2 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.8rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .form-group {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    textarea {
-      background: var(--bg);
-      border: 2px solid var(--surface-border);
-      border-radius: 20px;
-      padding: 18px;
-      color: var(--text-main);
-      font-size: 1rem;
-      font-weight: 600;
-      resize: vertical;
-      min-height: 120px;
-      outline: none;
-      transition: all 0.2s;
-    }
-
-    textarea:focus {
-      border-color: var(--orange-vibrant);
-      box-shadow: 0 0 0 4px var(--orange-glow);
-    }
-
-    .btn-action {
-      background: var(--orange-vibrant);
-      color: #fff;
-      border: none;
-      padding: 16px 32px;
-      border-radius: 100px;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.2s;
-      align-self: flex-start;
-      margin-top: 16px;
-      box-shadow: 0 8px 20px var(--orange-glow);
-    }
-
-    .btn-action:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 12px 28px var(--orange-glow);
-    }
-
-    /* QUIZ */
-    .quiz-option {
-      background: var(--bg);
-      border: 2px solid var(--surface-border);
-      padding: 16px 20px;
-      border-radius: 18px;
-      margin-top: 10px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-
-    .quiz-option:hover {
-      background: var(--yellow-glow);
-      border-color: var(--yellow-main);
-    }
-
-    .quiz-option input {
-      accent-color: var(--orange-vibrant);
-      transform: scale(1.2);
-    }
-
-    /* REFERÊNCIAS */
-    .ref-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px;
-      background: var(--bg);
-      border-radius: 18px;
-      margin-top: 10px;
-      text-decoration: none;
-      color: var(--text-main);
-      font-weight: 700;
-      transition: all 0.2s;
-    }
-
-    .ref-item:hover {
-      background: var(--yellow-main);
-      color: #000;
-      transform: translateX(6px);
-    }
-
-    footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 20px 0;
-    }
-
-    @media (max-width: 900px) {
-      .col-8, .col-7, .col-5, .col-4 { grid-column: span 12; }
-      header { flex-direction: column; align-items: flex-start; }
-      .hero-title { font-size: 2.2rem; }
-    }
-  </style>
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
 
-  <div class="container">
-    
-    <!-- HEADER -->
-    <header>
-      <div class="logo">
-        <i class="fas fa-sun" style="color: var(--yellow-main); -webkit-text-fill-color: initial;"></i> Portal da Alma
-      </div>
-      <nav>
-        <a href="#inicio">Início</a>
-        <a href="#escuta">Escuta</a>
-        <a href="#quiz">Quiz</a>
-        <a href="#fontes">Fontes</a>
-      </nav>
-      <div class="controles">
-        <button class="btn-icon" id="btnTheme" title="Alternar Modo"><i class="fas fa-moon"></i></button>
-        <button class="btn-icon" id="btnFont" title="Aumentar Texto"><i class="fas fa-font"></i></button>
-      </div>
+    <!-- ================= MENU ================= -->
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="#inicio" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-leaf"></i>
+                </span>
+                Equilibra
+            </a>
+
+            <button class="menu-btn" id="menuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Saúde emocional</a></li>
+                <li><a href="#dicas">Dicas</a></li>
+                <li><a href="#escuta">Portal de Escuta</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#referencias">Referências</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="fontBtn" title="Aumentar fonte">
+                    <i class="fa-solid fa-text-height"></i>
+                </button>
+
+                <button id="contrastBtn" title="Alto contraste">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                </button>
+
+                <button id="darkBtn" title="Modo escuro">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+
+        </nav>
+
     </header>
 
-    <!-- BENTO GRID -->
-    <div class="bento-grid">
 
-      <!-- HERO VIBRANTE (8 Colunas) -->
-      <div class="bento-card col-8 hero-card" id="inicio">
-        <div>
-          <span class="hero-tag"><i class="fas fa-bolt"></i> Energia & Acolhimento</span>
-          <h1 class="hero-title">Sua jornada merece luz, leveza e cor. ✨</h1>
-          <p class="hero-subtitle">Um refúgio vibrante para você desabafar, aprender sobre saúde emocional e renovar as energias.</p>
-        </div>
-        <div class="image-wrapper">
-          <img src="https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?w=1000&auto=format&fit=crop" alt="Pessoas felizes no pôr do sol" />
-        </div>
-      </div>
+    <main>
 
-      <!-- BANNER SOL E FELICIDADE (4 Colunas) -->
-      <div class="bento-card col-4 sun-card">
-        <i class="fas fa-smile-beam" style="font-size: 3rem; margin-bottom: 16px;"></i>
-        <h3 style="font-family: 'Outfit'; font-size: 1.6rem; font-weight: 800;">Espalhe Luz</h3>
-        <p id="fraseRotativa" style="font-size: 1.1rem; font-weight: 600; margin-top: 12px; line-height: 1.4;">
-          "Pequenos momentos de alegria constroem grandes dias."
-        </p>
-        <div class="quote-box">
-          <i class="fas fa-sparkles"></i> Você é mais forte do que imagina!
-        </div>
-      </div>
+        <!-- ================= HERO ================= -->
 
-      <!-- PORTAL DE ESCUTA (7 Colunas) -->
-      <div class="bento-card col-7" id="escuta">
-        <div>
-          <h2><i class="fas fa-heart" style="color: var(--orange-vibrant);"></i> Espaço de Escuta</h2>
-          <p style="color: var(--text-muted); font-weight: 600;">Coloque pra fora tudo o que pesa na mente. O envio é anônimo.</p>
-          
-          <div class="form-group">
-            <textarea id="txtDesabafo" placeholder="Como você está se sentindo hoje? Digite aqui sem filtros..."></textarea>
-          </div>
-          <button class="btn-action" id="btnEnviar">
-            <i class="fas fa-paper-plane"></i> Enviar Mensagem
-          </button>
-        </div>
-        <div id="msgFeedback" style="margin-top: 16px; display: none; background: var(--yellow-glow); border-left: 4px solid var(--yellow-main);" class="quote-box">
-          <i class="fas fa-sun" style="color: var(--orange-vibrant);"></i> Obrigado por compartilhar. Seu sentir importa e você não está só!
-        </div>
-      </div>
+        <section class="hero" id="inicio">
 
-      <!-- AJUDA RÁPIDA (5 Colunas) -->
-      <div class="bento-card col-5" style="border-color: var(--orange-vibrant);">
-        <div>
-          <h2 style="color: var(--orange-vibrant);"><i class="fas fa-phone-alt"></i> Precisa de Ajuda?</h2>
-          <p style="color: var(--text-muted); font-weight: 600; margin-top: 8px;">
-            Se as coisas estiverem difíceis, procure apoio de um amigo, familiar ou serviço de emergência.
-          </p>
-        </div>
-        <div style="background: linear-gradient(135deg, var(--yellow-main), var(--orange-vibrant)); color: #000; padding: 20px; border-radius: 20px; margin-top: 20px;">
-          <strong style="font-family: 'Outfit'; font-size: 1.4rem; display: block;">CVV · Ligue 188</strong>
-          <span style="font-weight: 700; font-size: 0.9rem;">Atendimento gratuito, confidencial e 24 horas por dia.</span>
-        </div>
-      </div>
+            <div class="hero-content">
 
-      <!-- QUIZ INTERATIVO (12 Colunas) -->
-      <div class="bento-card col-12" id="quiz">
-        <h2><i class="fas fa-gamepad" style="color: var(--orange-vibrant);"></i> Teste Interativo de Vibração</h2>
-        <p style="color: var(--text-muted); font-weight: 600;">Responda para refletir sobre sua rotina emocional:</p>
-        
-        <div id="quizContainer" style="margin-top: 16px;"></div>
+                <span class="tag">
+                    <i class="fa-solid fa-heart"></i>
+                    Um espaço para você
+                </span>
 
-        <div style="display: flex; gap: 16px; align-items: center; margin-top: 20px; flex-wrap: wrap;">
-          <button class="btn-action" id="btnQuiz">Verificar Resultado</button>
-          <span id="quizResultado" style="font-family: 'Outfit'; font-weight: 800; font-size: 1.2rem; color: var(--orange-vibrant);"></span>
-        </div>
-      </div>
+                <h1>
+                    Cuidar da mente
+                    também é
+                    <span>cuidar de si.</span>
+                </h1>
 
-      <!-- FONTES (12 Colunas) -->
-      <div class="bento-card col-12" id="fontes">
-        <h2><i class="fas fa-shield-alt" style="color: var(--pink-accent);"></i> Fontes e Redes de Apoio</h2>
-        <div style="margin-top: 12px; display: grid; gap: 10px;">
-          <a href="https://cvv.org.br" target="_blank" class="ref-item">
-            <span>Centro de Valorização da Vida (CVV)</span>
-            <i class="fas fa-arrow-right"></i>
-          </a>
-          <a href="https://www.gov.br/saude" target="_blank" class="ref-item">
-            <span>Ministério da Saúde · Canal de Saúde Mental</span>
-            <i class="fas fa-arrow-right"></i>
-          </a>
+                <p>
+                    Um portal feito para estudantes que querem entender melhor
+                    seus sentimentos, encontrar acolhimento e descobrir que
+                    pedir ajuda também é uma forma de coragem.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#sobre" class="btn primary">
+                        Quero conhecer
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+
+                    <a href="#escuta" class="btn secondary">
+                        <i class="fa-regular fa-heart"></i>
+                        Preciso conversar
+                    </a>
+
+                </div>
+
+                <div class="hero-info">
+
+                    <div>
+                        <strong>100%</strong>
+                        <span>acolhimento</span>
+                    </div>
+
+                    <div>
+                        <strong>5</strong>
+                        <span>perguntas no quiz</span>
+                    </div>
+
+                    <div>
+                        <strong>♡</strong>
+                        <span>você não está sozinho</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+
+                <div class="image-card">
+
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=80"
+                        alt="Pessoa praticando meditação em um ambiente tranquilo">
+
+                    <div class="floating-card">
+                        <i class="fa-solid fa-heart"></i>
+                        <div>
+                            <strong>Respire.</strong>
+                            <span>Um dia de cada vez.</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SOBRE ================= -->
+
+        <section class="section" id="sobre">
+
+            <div class="section-title">
+
+                <span class="tag">ENTENDA</span>
+
+                <h2>
+                    O que é <span>saúde emocional?</span>
+                </h2>
+
+                <p>
+                    Saúde emocional está relacionada à maneira como lidamos
+                    com nossos sentimentos, pensamentos e situações do dia a dia.
+                </p>
+
+            </div>
+
+
+            <div class="cards">
+
+                <article class="info-card green">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <h3>Conheça seus sentimentos</h3>
+
+                    <p>
+                        Sentir tristeza, ansiedade, medo ou raiva faz parte
+                        da vida. Reconhecer o que sentimos é um passo importante
+                        para cuidar de nós mesmos.
+                    </p>
+
+                    <a href="#dicas">
+                        Saiba mais <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </article>
+
+
+                <article class="info-card purple">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+
+                    <h3>Falar pode ajudar</h3>
+
+                    <p>
+                        Conversar com alguém de confiança pode tornar momentos
+                        difíceis mais leves. Você não precisa enfrentar tudo
+                        sozinho.
+                    </p>
+
+                    <a href="#escuta">
+                        Quero conversar <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </article>
+
+
+                <article class="info-card orange">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+
+                    <h3>Cuide de você</h3>
+
+                    <p>
+                        Sono adequado, alimentação, atividades prazerosas,
+                        descanso e momentos de lazer também fazem parte do
+                        cuidado emocional.
+                    </p>
+
+                    <a href="#dicas">
+                        Ver dicas <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BLOG ================= -->
+
+        <section class="blog-section" id="dicas">
+
+            <div class="section-title">
+
+                <span class="tag">BLOG EQUILIBRA</span>
+
+                <h2>
+                    Pequenas atitudes,
+                    <span>grandes diferenças.</span>
+                </h2>
+
+                <p>
+                    Confira algumas ideias simples que podem contribuir
+                    para uma rotina mais equilibrada.
+                </p>
+
+            </div>
+
+
+            <div class="blog-grid">
+
+                <article class="blog-card">
+
+                    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80"
+                        alt="Natureza">
+
+                    <div class="blog-content">
+
+                        <span>01 • RESPIRAÇÃO</span>
+
+                        <h3>Faça uma pausa</h3>
+
+                        <p>
+                            Quando tudo parecer demais, pare por alguns minutos.
+                            Respire lentamente e tente prestar atenção ao momento presente.
+                        </p>
+
+                        <button onclick="mostrarDica('pausa')">
+                            Ler dica
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <article class="blog-card">
+
+                    <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80"
+                        alt="Pessoa escrevendo em um caderno">
+
+                    <div class="blog-content">
+
+                        <span>02 • ORGANIZAÇÃO</span>
+
+                        <h3>Coloque no papel</h3>
+
+                        <p>
+                            Escrever o que você está sentindo pode ajudar
+                            a organizar pensamentos e perceber melhor suas emoções.
+                        </p>
+
+                        <button onclick="mostrarDica('escrever')">
+                            Ler dica
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <article class="blog-card">
+
+                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80"
+                        alt="Grupo de amigos conversando">
+
+                    <div class="blog-content">
+
+                        <span>03 • CONEXÕES</span>
+
+                        <h3>Procure alguém</h3>
+
+                        <p>
+                            Ter alguém para conversar pode fazer diferença.
+                            Escolha uma pessoa em quem você confia.
+                        </p>
+
+                        <button onclick="mostrarDica('conversa')">
+                            Ler dica
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FRASE ================= -->
+
+        <section class="quote-section">
+
+            <div class="quote">
+
+                <i class="fa-solid fa-quote-left"></i>
+
+                <h2>
+                    "Você não precisa estar bem o tempo todo.
+                    <span>Está tudo bem pedir ajuda.</span>"
+                </h2>
+
+                <p>
+                    Seu sentimento importa.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PORTAL DE ESCUTA ================= -->
+
+        <section class="listen-section" id="escuta">
+
+            <div class="listen-text">
+
+                <span class="tag">PORTAL DE ESCUTA</span>
+
+                <h2>
+                    Quer colocar para fora?
+                    <span>Escreva.</span>
+                </h2>
+
+                <p>
+                    Este espaço é apenas uma simulação para o projeto.
+                    Sua mensagem não será armazenada.
+                </p>
+
+                <div class="support-list">
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        <span>Você merece ser ouvido.</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        <span>Se algo estiver difícil, procure ajuda.</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        <span>Converse com um adulto de confiança.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-box">
+
+                <form id="listenForm">
+
+                    <label for="name">Como podemos chamar você?</label>
+
+                    <input type="text" id="name"
+                        placeholder="Digite seu nome (opcional)">
+
+                    <label for="message">
+                        Escreva o que você gostaria de desabafar:
+                    </label>
+
+                    <textarea id="message"
+                        placeholder="Escreva aqui..."></textarea>
+
+                    <button type="submit" class="btn primary full">
+                        Enviar desabafo
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                </form>
+
+                <div id="welcomeMessage" class="welcome-message"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= AJUDA ================= -->
+
+        <section class="help-section">
+
+            <div class="help-box">
+
+                <div class="help-icon">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+
+                <div>
+
+                    <span>LEMBRE-SE</span>
+
+                    <h2>
+                        Você não precisa resolver tudo sozinho.
+                    </h2>
+
+                    <p>
+                        Se estiver passando por um momento difícil,
+                        procure um professor, pedagogo, direção da escola,
+                        familiar ou outro adulto em quem confie.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= QUIZ ================= -->
+
+        <section class="quiz-section" id="quiz">
+
+            <div class="section-title">
+
+                <span class="tag">DESAFIO</span>
+
+                <h2>
+                    Teste seus <span>conhecimentos.</span>
+                </h2>
+
+                <p>
+                    Responda às 5 perguntas sobre saúde emocional.
+                </p>
+
+            </div>
+
+
+            <div class="quiz-box">
+
+                <div class="quiz-progress">
+
+                    <div>
+                        Pergunta <span id="questionNumber">1</span> de 5
+                    </div>
+
+                    <div class="progress-bar">
+                        <div id="progress"></div>
+                    </div>
+
+                </div>
+
+
+                <h3 id="question">
+                    Carregando pergunta...
+                </h3>
+
+
+                <div id="answers" class="answers"></div>
+
+
+                <button id="nextBtn" class="btn primary quiz-next">
+                    Próxima pergunta
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+
+                <div id="result" class="result">
+
+                    <i class="fa-solid fa-trophy"></i>
+
+                    <h2>Quiz concluído!</h2>
+
+                    <p id="score"></p>
+
+                    <button onclick="reiniciarQuiz()" class="btn primary">
+                        Refazer quiz
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= REFERÊNCIAS ================= -->
+
+        <section class="references-section" id="referencias">
+
+            <div class="section-title">
+
+                <span class="tag">FONTES</span>
+
+                <h2>
+                    Informação confiável <span>faz diferença.</span>
+                </h2>
+
+                <p>
+                    Conteúdos utilizados como referência para a construção
+                    deste projeto.
+                </p>
+
+            </div>
+
+
+            <div class="references">
+
+                <a href="https://www.gov.br/saude/pt-br"
+                    target="_blank"
+                    class="reference-card">
+
+                    <i class="fa-solid fa-landmark"></i>
+
+                    <div>
+                        <h3>Ministério da Saúde</h3>
+                        <p>Informações e materiais de saúde pública.</p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+
+                <a href="https://www.who.int/"
+                    target="_blank"
+                    class="reference-card">
+
+                    <i class="fa-solid fa-globe"></i>
+
+                    <div>
+                        <h3>Organização Mundial da Saúde</h3>
+                        <p>Informações internacionais sobre saúde.</p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+
+                <a href="https://www.unicef.org/brazil/"
+                    target="_blank"
+                    class="reference-card">
+
+                    <i class="fa-solid fa-children"></i>
+
+                    <div>
+                        <h3>UNICEF Brasil</h3>
+                        <p>Conteúdos relacionados a crianças e adolescentes.</p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <a href="#inicio" class="logo">
+                    <span class="logo-icon">
+                        <i class="fa-solid fa-leaf"></i>
+                    </span>
+                    Equilibra
+                </a>
+
+                <p>
+                    Um portal de informação e acolhimento
+                    para estudantes.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Navegação</h3>
+
+                <a href="#inicio">Início</a>
+                <a href="#sobre">Saúde emocional</a>
+                <a href="#dicas">Dicas</a>
+                <a href="#escuta">Portal de Escuta</a>
+                <a href="#quiz">Quiz</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Projeto</h3>
+
+                <p>Desenvolvido para projeto escolar.</p>
+
+                <p>HTML • CSS • JavaScript</p>
+
+            </div>
+
         </div>
-      </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 Equilibra — Portal de Apoio ao Estudante.
+            </p>
+
+            <p>
+                Feito com <span>♥</span> e respeito.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- BOTÃO VOLTAR AO TOPO -->
+
+    <button id="topBtn" class="top-btn">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+
+    <!-- MODAL DAS DICAS -->
+
+    <div id="tipModal" class="modal">
+
+        <div class="modal-content">
+
+            <button class="close-modal" onclick="fecharModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <i class="fa-solid fa-heart modal-icon"></i>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalText"></p>
+
+            <button onclick="fecharModal()" class="btn primary">
+                Entendi
+            </button>
+
+        </div>
 
     </div>
 
-    <footer>
-      <p>© 2026 Portal da Alma · Espalhando cor e vida todos os dias. ☀️</p>
-    </footer>
 
-  </div>
+    <script src="script.js"></script>
 
-  <script>
-    // MODO ESCURO / CLARO
-    const btnTheme = document.getElementById('btnTheme');
-    btnTheme.addEventListener('click', () => {
-      document.body.classList.toggle('dark-mode');
-      const isDark = document.body.classList.contains('dark-mode');
-      btnTheme.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-    });
-
-    // TAMANHO DO TEXTO
-    let fontLevel = 0;
-    document.getElementById('btnFont').addEventListener('click', () => {
-      fontLevel = (fontLevel + 1) % 3;
-      document.body.style.fontSize = fontLevel === 0 ? '100%' : fontLevel === 1 ? '110%' : '120%';
-    });
-
-    // ROTATOR DE FRASES
-    const frases = [
-      '"Pequenos momentos de alegria constroem grandes dias."',
-      '"Permita-se brilhar no seu próprio tempo."',
-      '"Cuidar da mente é a melhor forma de plantar felicidade."',
-      '"Respire fundo e celebre o quanto você já caminhou!"'
-    ];
-    let fIdx = 0;
-    setInterval(() => {
-      fIdx = (fIdx + 1) % frases.length;
-      document.getElementById('fraseRotativa').textContent = frases[fIdx];
-    }, 4500);
-
-    // FORMULARIO ESCUTA
-    document.getElementById('btnEnviar').addEventListener('click', () => {
-      const txt = document.getElementById('txtDesabafo').value.trim();
-      if(txt.length > 0) {
-        document.getElementById('msgFeedback').style.display = 'block';
-        document.getElementById('txtDesabafo').value = '';
-      }
-    });
-
-    // QUIZ
-    const perguntas = [
-      {
-        q: "1. O que mais te devolve energia em um dia cansativo?",
-        o: ["Ouvir uma música animada ou se mexer", "Conversar com quem eu amo", "Ficar um tempo em silêncio no meu canto"]
-      },
-      {
-        q: "2. Como você cuida da sua felicidade no dia a dia?",
-        o: ["Celebrando minhas pequenas conquistas", "Reservando tempo para hobbies", "Ainda estou aprendendo a priorizar isso"]
-      }
-    ];
-
-    const qContainer = document.getElementById('quizContainer');
-    perguntas.forEach((p, i) => {
-      const qDiv = document.createElement('div');
-      qDiv.style.marginBottom = '16px';
-      qDiv.innerHTML = `<strong style="font-family: 'Outfit'; font-size: 1.1rem; display:block; margin-bottom:8px;">${p.q}</strong>`;
-      
-      p.o.forEach((opt, oIdx) => {
-        qDiv.innerHTML += `
-          <label class="quiz-option">
-            <input type="radio" name="q${i}" value="${oIdx}">
-            <span>${opt}</span>
-          </label>
-        `;
-      });
-      qContainer.appendChild(qDiv);
-    });
-
-    document.getElementById('btnQuiz').addEventListener('click', () => {
-      const res = document.getElementById('quizResultado');
-      res.textContent = "✨ Incrível! Continuar conectado com o que te faz bem é o melhor caminho!";
-    });
-  </script>
 </body>
+
 </html>
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+:root {
+    --green: #4f8f78;
+    --green-dark: #286653;
+    --green-light: #e8f4ef;
+
+    --purple: #7965a8;
+    --orange: #d99058;
+
+    --cream: #faf8f3;
+    --white: #ffffff;
+
+    --dark: #26352f;
+    --gray: #69756f;
+    --light-gray: #edf0ed;
+
+    --shadow: 0 20px 50px rgba(40, 70, 58, 0.10);
+
+    --radius: 24px;
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.7;
+    transition: 0.3s;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    width: 100%;
+    background: rgba(250, 248, 243, 0.92);
+    backdrop-filter: blur(15px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(40, 70, 58, 0.08);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 16px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--green-dark);
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--gray);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-actions button,
+.menu-btn {
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--white);
+    color: var(--dark);
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-actions button:hover,
+.menu-btn:hover {
+    background: var(--green);
+    color: white;
+}
+
+.menu-btn {
+    display: none;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    max-width: 1200px;
+    min-height: 780px;
+
+    margin: auto;
+    padding: 150px 25px 90px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(48px, 6vw, 75px);
+    line-height: 1.05;
+
+    margin-bottom: 25px;
+}
+
+.hero h1 span,
+.section-title span,
+.listen-text h2 span,
+.quote h2 span {
+    color: var(--green);
+}
+
+.hero p {
+    max-width: 550px;
+    color: var(--gray);
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    border: none;
+    cursor: pointer;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px 23px;
+    border-radius: 50px;
+
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn.primary {
+    background: var(--green);
+    color: white;
+}
+
+.btn.primary:hover {
+    background: var(--green-dark);
+    transform: translateY(-3px);
+}
+
+.btn.secondary {
+    background: white;
+    color: var(--green-dark);
+    border: 1px solid #dce5df;
+}
+
+.btn.secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.hero-info {
+    display: flex;
+    gap: 35px;
+    margin-top: 45px;
+}
+
+.hero-info div {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-info strong {
+    color: var(--green-dark);
+    font-size: 20px;
+}
+
+.hero-info span {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+
+/* HERO IMAGE */
+
+.hero-image {
+    position: relative;
+}
+
+.image-card {
+    position: relative;
+}
+
+.image-card img {
+    width: 100%;
+    height: 560px;
+    object-fit: cover;
+
+    border-radius: 180px 180px 30px 30px;
+
+    box-shadow: var(--shadow);
+}
+
+.floating-card {
+    position: absolute;
+    bottom: 30px;
+    left: -30px;
+
+    background: white;
+
+    padding: 16px 20px;
+
+    border-radius: 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    box-shadow: var(--shadow);
+
+    animation: float 3s ease-in-out infinite;
+}
+
+.floating-card > i {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--green-light);
+    color: var(--green);
+
+    border-radius: 50%;
+}
+
+.floating-card div {
+    display: flex;
+    flex-direction: column;
+}
+
+.floating-card strong {
+    font-size: 14px;
+}
+
+.floating-card span {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* =========================
+   SEÇÕES
+========================= */
+
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 100px 25px;
+}
+
+.section-title {
+    max-width: 700px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.section-title h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 45px;
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.section-title p {
+    color: var(--gray);
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.info-card {
+    background: white;
+    padding: 35px;
+
+    border-radius: var(--radius);
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+}
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 17px;
+
+    font-size: 22px;
+
+    margin-bottom: 25px;
+}
+
+.green .card-icon {
+    background: var(--green-light);
+    color: var(--green);
+}
+
+.purple .card-icon {
+    background: #eeeafa;
+    color: var(--purple);
+}
+
+.orange .card-icon {
+    background: #fff0e4;
+    color: var(--orange);
+}
+
+.info-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.info-card a {
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   BLOG
+========================= */
+
+.blog-section {
+    padding: 100px 25px;
+
+    background: #f0f5f1;
+}
+
+.blog-section > * {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.blog-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+
+    transition: 0.3s;
+}
+
+.blog-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+.blog-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.blog-content {
+    padding: 28px;
+}
+
+.blog-content > span {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.blog-content h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.blog-content p {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.blog-content button {
+    background: none;
+    border: none;
+
+    color: var(--green);
+    font-weight: 700;
+
+    cursor: pointer;
+
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+
+/* =========================
+   FRASE
+========================= */
+
+.quote-section {
+    background: var(--green-dark);
+    color: white;
+
+    padding: 100px 25px;
+
+    text-align: center;
+}
+
+.quote {
+    max-width: 800px;
+    margin: auto;
+}
+
+.quote > i {
+    font-size: 35px;
+    color: #9ac9b6;
+    margin-bottom: 20px;
+}
+
+.quote h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 40px;
+    line-height: 1.3;
+}
+
+.quote h2 span {
+    color: #a9d8c4;
+}
+
+.quote p {
+    margin-top: 20px;
+    color: #cde2d8;
+}
+
+
+/* =========================
+   PORTAL DE ESCUTA
+========================= */
+
+.listen-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 110px 25px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.listen-text h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 50px;
+    line-height: 1.1;
+
+    margin-bottom: 20px;
+}
+
+.listen-text p {
+    color: var(--gray);
+    margin-bottom: 25px;
+}
+
+.support-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.support-list div {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+
+    font-size: 14px;
+}
+
+.support-list i {
+    color: var(--green);
+}
+
+.form-box {
+    background: white;
+    padding: 35px;
+
+    border-radius: 28px;
+
+    box-shadow: var(--shadow);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+form label {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+form input,
+form textarea {
+    width: 100%;
+
+    border: 1px solid #dce5df;
+
+    padding: 14px 16px;
+
+    border-radius: 13px;
+
+    outline: none;
+
+    background: #fafcfa;
+
+    transition: 0.3s;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: var(--green);
+    background: white;
+}
+
+form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.welcome-message {
+    display: none;
+
+    margin-top: 20px;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    background: var(--green-light);
+    color: var(--green-dark);
+
+    font-weight: 600;
+}
+
+
+/* =========================
+   AJUDA
+========================= */
+
+.help-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 25px 100px;
+}
+
+.help-box {
+    background: #e8f4ef;
+
+    border-radius: 28px;
+
+    padding: 40px;
+
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.help-icon {
+    min-width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--green);
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: 25px;
+}
+
+.help-box span {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.help-box h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    margin: 3px 0;
+}
+
+.help-box p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+
+/* =========================
+   QUIZ
+========================= */
+
+.quiz-section {
+    background: #f0f5f1;
+
+    padding: 100px 25px;
+}
+
+.quiz-box {
+    max-width: 750px;
+    margin: auto;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 28px;
+
+    box-shadow: var(--shadow);
+}
+
+.quiz-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    color: var(--gray);
+    font-size: 13px;
+
+    margin-bottom: 35px;
+}
+
+.progress-bar {
+    height: 7px;
+    background: #e7ece8;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progress {
+    height: 100%;
+    width: 20%;
+    background: var(--green);
+    transition: 0.3s;
+}
+
+.quiz-box h3 {
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer {
+    padding: 15px 18px;
+
+    border: 1px solid #dfe7e1;
+
+    background: #fafcfa;
+
+    border-radius: 14px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.answer:hover {
+    border-color: var(--green);
+    color: var(--green-dark);
+}
+
+.answer.correct {
+    background: #dff4e9;
+    border-color: #68ae8f;
+}
+
+.answer.wrong {
+    background: #fde3e3;
+    border-color: #d67a7a;
+}
+
+.quiz-next {
+    margin-top: 25px;
+}
+
+.result {
+    display: none;
+    text-align: center;
+}
+
+.result > i {
+    color: #e4ad3e;
+    font-size: 55px;
+}
+
+.result h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 35px;
+    margin: 10px;
+}
+
+.result p {
+    color: var(--gray);
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   REFERÊNCIAS
+========================= */
+
+.references-section {
+    max-width: 1200px;
+    margin: auto;
+
+    padding: 110px 25px;
+}
+
+.references {
+    display: grid;
+    gap: 15px;
+}
+
+.reference-card {
+    background: white;
+
+    border: 1px solid #e7ebe8;
+
+    padding: 22px;
+
+    border-radius: 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    transition: 0.3s;
+}
+
+.reference-card:hover {
+    transform: translateX(7px);
+    border-color: var(--green);
+}
+
+.reference-card > i:first-child {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: var(--green-light);
+    color: var(--green);
+}
+
+.reference-card div {
+    flex: 1;
+}
+
+.reference-card h3 {
+    font-size: 16px;
+}
+
+.reference-card p {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #20352d;
+    color: white;
+
+    padding: 70px 25px 25px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+
+    padding-bottom: 50px;
+}
+
+.footer-brand p {
+    max-width: 300px;
+    color: #b5c8c0;
+    margin-top: 15px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-links h3 {
+    margin-bottom: 10px;
+}
+
+.footer-links a,
+.footer-links p {
+    color: #b5c8c0;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: auto;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    padding-top: 25px;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #9bb0a7;
+
+    font-size: 12px;
+}
+
+.footer-bottom span {
+    color: #8ed1b4;
+}
+
+
+/* =========================
+   BOTÃO TOPO
+========================= */
+
+.top-btn {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    width: 48px;
+    height: 48px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: var(--green);
+    color: white;
+
+    cursor: pointer;
+
+    display: none;
+
+    box-shadow: var(--shadow);
+
+    z-index: 500;
+}
+
+.top-btn.show {
+    display: block;
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(20, 35, 29, 0.65);
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 2000;
+
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    max-width: 500px;
+    width: 100%;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    position: relative;
+
+    animation: modalOpen 0.3s ease;
+}
+
+@keyframes modalOpen {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close-modal {
+    position: absolute;
+
+    right: 20px;
+    top: 20px;
+
+    border: none;
+    background: none;
+
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+.modal-icon {
+    color: var(--green);
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.modal-content h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+}
+
+.modal-content p {
+    color: var(--gray);
+    margin: 15px 0 25px;
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark {
+    --cream: #111916;
+    --white: #1b2722;
+    --dark: #edf5f0;
+    --gray: #b0c0b8;
+    --light-gray: #26332d;
+
+    background: #111916;
+    color: #edf5f0;
+}
+
+body.dark .header {
+    background: rgba(17, 25, 22, 0.94);
+}
+
+body.dark .nav-links a {
+    color: #b0c0b8;
+}
+
+body.dark .info-card,
+body.dark .blog-card,
+body.dark .form-box,
+body.dark .quiz-box,
+body.dark .reference-card {
+    background: #1b2722;
+}
+
+body.dark .blog-section,
+body.dark .quiz-section {
+    background: #18221e;
+}
+
+body.dark .floating-card {
+    background: #1b2722;
+}
+
+body.dark form input,
+body.dark form textarea {
+    background: #15201b;
+    color: white;
+    border-color: #33453c;
+}
+
+body.dark .answer {
+    background: #15201b;
+    color: white;
+    border-color: #33453c;
+}
+
+body.dark .help-box {
+    background: #1b332a;
+}
+
+body.dark .modal-content {
+    background: #1b2722;
+}
+
+
+/* =========================
+   ALTO CONTRASTE
+========================= */
+
+body.contrast {
+    filter: contrast(1.25);
+}
+
+
+/* =========================
+   FONTE MAIOR
+========================= */
+
+body.large-font {
+    font-size: 18px;
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 950px) {
+
+    .nav-links {
+        position: absolute;
+
+        top: 72px;
+        left: 0;
+
+        width: 100%;
+
+        background: var(--cream);
+
+        display: none;
+
+        flex-direction: column;
+
+        padding: 25px;
+
+        box-shadow: var(--shadow);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-actions {
+        margin-left: auto;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 130px;
+    }
+
+    .hero-image {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .cards,
+    .blog-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .listen-section {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 12px 18px;
+    }
+
+    .nav-actions button:nth-child(2) {
+        display: none;
+    }
+
+    .hero {
+        padding: 120px 20px 70px;
+        gap: 40px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero-info {
+        gap: 18px;
+    }
+
+    .image-card img {
+        height: 430px;
+    }
+
+    .floating-card {
+        left: 10px;
+    }
+
+    .section,
+    .listen-section,
+    .references-section {
+        padding: 75px 20px;
+    }
+
+    .section-title h2 {
+        font-size: 36px;
+    }
+
+    .cards,
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quote h2 {
+        font-size: 30px;
+    }
+
+    .listen-text h2 {
+        font-size: 40px;
+    }
+
+    .help-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .quiz-box {
+        padding: 25px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+}/* =========================
+   MENU MOBILE
+========================= */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function () {
+
+    navLinks.classList.toggle("active");
+
+});
+
+
+/* Fecha o menu quando clicar em um link */
+
+document.querySelectorAll(".nav-links a").forEach(function (link) {
+
+    link.addEventListener("click", function () {
+
+        navLinks.classList.remove("active");
+
+    });
+
+});
+
+
+/* =========================
+   MODO ESCURO
+========================= */
+
+const darkBtn = document.getElementById("darkBtn");
+
+darkBtn.addEventListener("click", function () {
+
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+
+        darkBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+
+    } else {
+
+        darkBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+
+    }
+
+});
+
+
+/* =========================
+   AUMENTAR FONTE
+========================= */
+
+const fontBtn = document.getElementById("fontBtn");
+
+fontBtn.addEventListener("click", function () {
+
+    document.body.classList.toggle("large-font");
+
+});
+
+
+/* =========================
+   ALTO CONTRASTE
+========================= */
+
+const contrastBtn = document.getElementById("contrastBtn");
+
+contrastBtn.addEventListener("click", function () {
+
+    document.body.classList.toggle("contrast");
+
+});
+
+
+/* =========================
+   BOTÃO VOLTAR AO TOPO
+========================= */
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", function () {
+
+    if (window.scrollY > 500) {
+
+        topBtn.classList.add("show");
+
+    } else {
+
+        topBtn.classList.remove("show");
+
+    }
+
+});
+
+
+topBtn.addEventListener("click", function () {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+/* =========================
+   PORTAL DE ESCUTA
+========================= */
+
+const listenForm = document.getElementById("listenForm");
+
+listenForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+
+    const welcomeMessage = document.getElementById("welcomeMessage");
+
+    let mensagem;
+
+    if (name !== "") {
+
+        mensagem =
+            `Obrigado por confiar no Equilibra, ${name}. 💚<br><br>
+            Seus sentimentos são importantes e você merece ser ouvido.
+            Lembre-se: procurar alguém de confiança quando precisar
+            é um ato de coragem.`;
+
+    } else {
+
+        mensagem =
+            `Obrigado por compartilhar o que está sentindo. 💚<br><br>
+            Seus sentimentos são importantes. Você não precisa passar
+            por momentos difíceis sozinho. Procure alguém de confiança
+            para conversar.`;
+
+    }
+
+    welcomeMessage.innerHTML = mensagem;
+
+    welcomeMessage.style.display = "block";
+
+    document.getElementById("message").value = "";
+
+});
+
+
+/* =========================
+   DICAS DO BLOG
+========================= */
+
+const dicas = {
+
+    pausa: {
+        titulo: "Faça uma pausa 🌿",
+        texto:
+            "Quando perceber que está sobrecarregado, experimente parar por alguns minutos. Respire devagar, afaste-se um pouco da situação e tente perceber como você está se sentindo. Pequenas pausas podem ajudar a organizar os pensamentos."
+    },
+
+    escrever: {
+        titulo: "Coloque no papel ✍️",
+        texto:
+            "Escrever pode ser uma maneira de organizar aquilo que está acontecendo dentro da sua cabeça. Você pode escrever em um caderno, diário ou até mesmo fazer uma lista de coisas que está sentindo."
+    },
+
+    conversa: {
+        titulo: "Procure alguém 🤝",
+        texto:
+            "Você não precisa enfrentar tudo sozinho. Procure um amigo, familiar, professor, pedagogo ou outro adulto de confiança. Conversar pode ajudar você a enxergar novas possibilidades e encontrar apoio."
+    }
+
+};
+
+
+function mostrarDica(tipo) {
+
+    const modal = document.getElementById("tipModal");
+
+    document.getElementById("modalTitle").textContent =
+        dicas[tipo].titulo;
+
+    document.getElementById("modalText").textContent =
+        dicas[tipo].texto;
+
+    modal.classList.add("active");
+
+}
+
+
+function fecharModal() {
+
+    document.getElementById("tipModal").classList.remove("active");
+
+}
+
+
+/* Fecha o modal clicando fora */
+
+document.getElementById("tipModal").addEventListener("click", function (event) {
+
+    if (event.target === this) {
+
+        fecharModal();
+
+    }
+
+});
+
+
+/* =========================
+   QUIZ
+========================= */
+
+const perguntas = [
+
+    {
+        pergunta: "1. Qual atitude pode ajudar no cuidado com a saúde emocional?",
+        respostas: [
+            "Ignorar todos os sentimentos",
+            "Conversar com alguém de confiança",
+            "Guardar todos os problemas para si",
+            "Nunca descansar"
+        ],
+        correta: 1
+    },
+
+    {
+        pergunta: "2. Sentir tristeza ou ansiedade significa que uma pessoa é fraca?",
+        respostas: [
+            "Sim, sempre",
+            "Somente adolescentes sentem isso",
+            "Não. Sentimentos fazem parte da experiência humana",
+            "Somente quando a pessoa está sozinha"
+        ],
+        correta: 2
+    },
+
+    {
+        pergunta: "3. Quando um estudante está passando por um momento difícil, o que ele pode fazer?",
+        respostas: [
+            "Pedir ajuda a um adulto de confiança",
+            "Esconder o problema",
+            "Parar de conversar com todo mundo",
+            "Desistir de suas atividades"
+        ],
+        correta: 0
+    },
+
+    {
+        pergunta: "4. Qual destas atitudes contribui para uma rotina mais saudável?",
+        respostas: [
+            "Nunca dormir",
+            "Ficar conectado o dia inteiro",
+            "Não conversar com ninguém",
+            "Ter momentos de descanso e lazer"
+        ],
+        correta: 3
+    },
+
+    {
+        pergunta: "5. Pedir ajuda quando estamos enfrentando uma situação difícil é:",
+        respostas: [
+            "Um sinal de fraqueza",
+            "Algo que devemos evitar",
+            "Um ato de coragem e autocuidado",
+            "Uma atitude desnecessária"
+        ],
+        correta: 2
+    }
+
+];
+
+
+let perguntaAtual = 0;
+let pontuacao = 0;
+let respondeu = false;
+
+
+const questionElement = document.getElementById("question");
+const answersElement = document.getElementById("answers");
+const nextBtn = document.getElementById("nextBtn");
+const questionNumber = document.getElementById("questionNumber");
+const progress = document.getElementById("progress");
+const result = document.getElementById("result");
+const score = document.getElementById("score");
+
+
+function carregarPergunta() {
+
+    respondeu = false;
+
+    const pergunta = perguntas[perguntaAtual];
+
+    questionElement.textContent = pergunta.pergunta;
+
+    questionNumber.textContent = perguntaAtual + 1;
+
+    progress.style.width =
+        ((perguntaAtual + 1) / perguntas.length) * 100 + "%";
+
+    answersElement.innerHTML = "";
+
+    pergunta.respostas.forEach(function (resposta, index) {
+
+        const button = document.createElement("button");
+
+        button.classList.add("answer");
+
+        button.textContent = resposta;
+
+        button.addEventListener("click", function () {
+
+            selecionarResposta(index, button);
+
+        });
+
+        answersElement.appendChild(button);
+
+    });
+
+}
+
+
+function selecionarResposta(index, buttonSelecionado) {
+
+    if (respondeu) {
+        return;
+    }
+
+    respondeu = true;
+
+    const pergunta = perguntas[perguntaAtual];
+
+    const botoes =
+        document.querySelectorAll(".answer");
+
+    botoes.forEach(function (button, i) {
+
+        button.disabled = true;
+
+        if (i === pergunta.correta) {
+
+            button.classList.add("correct");
+
+        }
+
+    });
+
+
+    if (index === pergunta.correta) {
+
+        pontuacao++;
+
+    } else {
+
+        buttonSelecionado.classList.add("wrong");
+
+    }
+
+}
+
+
+nextBtn.addEventListener("click", function () {
+
+    if (!respondeu) {
+
+        alert("Escolha uma resposta antes de continuar.");
+
+        return;
+
+    }
+
+    perguntaAtual++;
+
+    if (perguntaAtual < perguntas.length) {
+
+        carregarPergunta();
+
+    } else {
+
+        mostrarResultado();
+
+    }
+
+});
+
+
+function mostrarResultado() {
+
+    questionElement.style.display = "none";
+
+    answersElement.style.display = "none";
+
+    nextBtn.style.display = "none";
+
+    document.querySelector(".quiz-progress").style.display = "none";
+
+    result.style.display = "block";
+
+
+    score.textContent =
+        `Você acertou ${pontuacao} de ${perguntas.length} perguntas!`;
+
+}
+
+
+function reiniciarQuiz() {
+
+    perguntaAtual = 0;
+
+    pontuacao = 0;
+
+    respondeu = false;
+
+    questionElement.style.display = "block";
+
+    answersElement.style.display = "grid";
+
+    nextBtn.style.display = "inline-flex";
+
+    document.querySelector(".quiz-progress").style.display = "flex";
+
+    result.style.display = "none";
+
+    carregarPergunta();
+
+}
+
+
+/* Inicia o quiz */
+
+carregarPergunta();
